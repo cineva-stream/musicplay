@@ -106,24 +106,8 @@ internal fun PlayerSettingsContent(
     Column(
         modifier = modifier,
     ) {
-        PreferenceGroup(title = stringResource(R.string.lossless_integration)) {
-            item {
-                PreferenceEntry(
-                    title = { Text(stringResource(R.string.audio_quality_sources_title)) },
-                    description = if (state.playbackSource == PlaybackSource.FLAC) {
-                        stringResource(R.string.source_flac)
-                    } else {
-                        stringResource(R.string.source_yt_music)
-                    },
-                    icon = { Icon(painterResource(R.drawable.graphic_eq), null) },
-                    showChevron = true,
-                    onClick = actions.onAudioQualitySourcesClick,
-                )
-            }
-        }
         PlayerAudioSection(state = state, actions = actions)
         PlayerVideoSection(state = state, actions = actions)
-        PlayerCrossfadeSection(state = state, actions = actions)
         PlayerSponsorBlockSection(
             state = sponsorBlockState,
             onEnabledChange = onSponsorBlockEnabledChange,

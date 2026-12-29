@@ -13,7 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.cinevagroup.musicplay.R
-import com.cinevagroup.musicplay.ui.component.PreferenceEntry
 import com.cinevagroup.musicplay.ui.component.PreferenceGroup
 import com.cinevagroup.musicplay.ui.component.SwitchPreference
 
@@ -41,14 +40,6 @@ internal fun PlayerAudioSection(
                 icon = { Icon(painterResource(R.drawable.volume_up), null) },
                 checked = state.audioNormalization,
                 onCheckedChange = actions.onAudioNormalizationChange,
-            )
-        }
-        item {
-            PreferenceEntry(
-                title = { Text(stringResource(R.string.equalizer)) },
-                icon = { Icon(painterResource(R.drawable.equalizer), null) },
-                onClick = actions.onEqualizerClick,
-                showChevron = true,
             )
         }
     }

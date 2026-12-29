@@ -28,6 +28,7 @@ import com.cinevagroup.musicplay.storage.StorageFolderKind
 import com.cinevagroup.musicplay.storage.StorageLocationRepository
 import com.cinevagroup.musicplay.utils.dataStore
 import com.cinevagroup.musicplay.utils.get
+import com.cinevagroup.musicplay.utils.isLowEndHardware
 import com.cinevagroup.musicplay.utils.isLowRamDevice
 import com.cinevagroup.musicplay.utils.isTvDevice
 import java.io.File
@@ -66,10 +67,10 @@ internal fun App.createAppImageLoader(context: PlatformContext): ImageLoader {
 }
 
 internal fun Context.resolveImageMemoryCachePercent(): Double {
-    if (isTvDevice() || isLowRamDevice()) return 0.08
+    if (isTvDevice() || isLowRamDevice() || isLowEndHardware()) return 0.08
     val activityManager = applicationContext.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
     val memoryClass = activityManager?.memoryClass ?: 256
-    return if (memoryClass <= 256) 0.12 else 0.15
+    return if (memoryClass <= 256) 0.10 else 0.12
 }
 
 internal fun trimImageDiskCache(diskCache: DiskCache) {

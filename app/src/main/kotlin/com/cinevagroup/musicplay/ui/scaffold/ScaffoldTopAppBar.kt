@@ -66,7 +66,6 @@ import com.cinevagroup.musicplay.ui.screens.Screens
 import com.cinevagroup.musicplay.ui.settings.SettingsDimensions
 import com.cinevagroup.musicplay.ui.state.UpdateState
 import com.cinevagroup.musicplay.utils.rememberPreference
-import com.cinevagroup.musicplay.ui.screens.news.NewsViewModel
 import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -102,8 +101,6 @@ fun ScaffoldTopAppBar(
         exit = if (animationsDisabled) ExitTransition.None else fadeOut(tween(200)),
         modifier = modifier,
     ) {
-        val newsViewModel: NewsViewModel = hiltViewModel()
-        val hasUnreadNews by newsViewModel.hasUnreadNews.collectAsStateWithLifecycle()
         val isLibraryRoute = currentRoute == Screens.Library.route
         val isHomeRoute = currentRoute == Screens.Home.route
         val shouldUseFloatingTopBar = remember(currentRoute) {
@@ -223,11 +220,9 @@ fun ScaffoldTopAppBar(
                         avatarUrl = avatarUrl,
                         accountName = accountName,
                         accentColor = accentColor,
-                        hasUnreadNews = hasUnreadNews,
                         hasUpdate = hasUpdate,
                         onNavigateProfile = { navController.navigate("account") },
                         onNavigateHistory = { navController.navigate("history") },
-                        onNavigateNews = { navController.navigate("news") },
                         onNavigateNewRelease = { navController.navigate("new_release") },
                         onNavigateSettings = { navController.navigate("settings") },
                         glassState = glassState,

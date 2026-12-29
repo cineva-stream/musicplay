@@ -201,6 +201,7 @@ fun AccountScreen(
                         items(
                             items = state.playlists.distinctBy { it.id },
                             key = { it.id },
+                            contentType = { "account_playlist_card" },
                         ) { item ->
                             AccountGridCard(
                                 item = item,
@@ -228,6 +229,7 @@ fun AccountScreen(
                         items(
                             items = state.albums.distinctBy { it.id },
                             key = { it.id },
+                            contentType = { "account_album_card" },
                         ) { item ->
                             AccountGridCard(
                                 item = item,
@@ -255,6 +257,7 @@ fun AccountScreen(
                         items(
                             items = state.artists.distinctBy { it.id },
                             key = { it.id },
+                            contentType = { "account_artist_card" },
                         ) { item ->
                             AccountGridCard(
                                 item = item,

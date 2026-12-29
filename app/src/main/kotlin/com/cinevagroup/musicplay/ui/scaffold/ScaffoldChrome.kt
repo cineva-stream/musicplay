@@ -14,7 +14,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.cinevagroup.musicplay.LocalAnimationsDisabled
@@ -26,7 +25,6 @@ import com.cinevagroup.musicplay.constants.UseSpotifyHomeKey
 import com.cinevagroup.musicplay.innertube.utils.hasYouTubeLoginCookie
 import com.cinevagroup.musicplay.ui.component.glass.GlassState
 import com.cinevagroup.musicplay.ui.screens.Screens
-import com.cinevagroup.musicplay.ui.screens.news.NewsViewModel
 import com.cinevagroup.musicplay.ui.screens.search.OnlineSearchResultRoutePrefix
 import com.cinevagroup.musicplay.ui.screens.search.SearchMorphingTopBar
 import com.cinevagroup.musicplay.ui.state.UpdateState
@@ -90,8 +88,6 @@ internal fun ScaffoldTopBarChrome(
 
     Box(modifier = modifier.fillMaxWidth()) {
         if (isUnifiedSearchRoute || appState.searchState.active) {
-            val newsViewModel: NewsViewModel = hiltViewModel()
-            val hasUnreadNews by newsViewModel.hasUnreadNews.collectAsStateWithLifecycle()
             val hasUpdate =
                 splashDone &&
                     (appState.updateState is UpdateState.SoftUpdate || appState.updateState is UpdateState.CriticalUpdate)
@@ -123,7 +119,6 @@ internal fun ScaffoldTopBarChrome(
                 avatarUrl = resolvedAvatarUrl,
                 accountName = resolvedAccountName,
                 accentColor = accountAccentColor,
-                hasUnreadNews = hasUnreadNews,
                 hasUpdate = hasUpdate,
                 isSearchResultRoute = isSearchResultRoute,
                 isSearchTab = isSearchRoute,

@@ -166,11 +166,15 @@ fun MusicPlayKaraokeView(
                 }.drop(1).first()
                 lastAlphaChangeNanos = System.nanoTime()
             }
-            withFrameNanos { }
-            val nowNanos = System.nanoTime()
-            animFrameState.longValue = nowNanos
-            if (pruneExpiredScrollAnims(scrollAnims, nowNanos, motion.userScrollDampSec.toDouble())) {
-                scrollAnimVersion.intValue++
+            if (scrollAnims.isNotEmpty() || elapsedAlpha < minRunSec) {
+                withFrameNanos { }
+                val nowNanos = System.nanoTime()
+                animFrameState.longValue = nowNanos
+                if (pruneExpiredScrollAnims(scrollAnims, nowNanos, motion.userScrollDampSec.toDouble())) {
+                    scrollAnimVersion.intValue++
+                }
+            } else {
+                delay(32L)
             }
         }
     }

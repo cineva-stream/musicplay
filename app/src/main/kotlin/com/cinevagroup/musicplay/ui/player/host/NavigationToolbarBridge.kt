@@ -95,12 +95,7 @@ internal fun BoxScope.NavigationToolbarBridge(
             } else {
                 ""
             },
-        onMusicTogetherClick =
-            if (shouldShowHomeShuffleButton) {
-                { navController.navigate("settings/music_together") }
-            } else {
-                null
-            },
+        onMusicTogetherClick = null,
         isSelected = { screen ->
             val destinationRoute = navBackStackEntry?.destination?.route
             if (destinationRoute == screen.route) {

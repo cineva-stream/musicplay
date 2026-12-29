@@ -32,9 +32,7 @@ internal fun findTabForRoute(route: String?): Screens? {
         // Home sub-routes
         route == "account" ||
             route == "new_release" ||
-            route.startsWith("year_in_music") ||
-            route == "news" ||
-            route.startsWith("view_news") -> Screens.Home
+            route.startsWith("year_in_music") -> Screens.Home
 
         else -> null
     }

@@ -29,8 +29,6 @@ import com.cinevagroup.musicplay.ui.screens.library.LocalSongScreen
 import com.cinevagroup.musicplay.ui.screens.moodandgenres.MoodAndGenresScreen
 import com.cinevagroup.musicplay.ui.screens.musicrecognition.MusicRecognitionScreen
 import com.cinevagroup.musicplay.ui.screens.newrelease.NewReleaseScreen
-import com.cinevagroup.musicplay.ui.screens.news.NewsScreen
-import com.cinevagroup.musicplay.ui.screens.news.ViewNewsScreen
 import com.cinevagroup.musicplay.ui.screens.search.OnlineSearchResult
 import com.cinevagroup.musicplay.ui.screens.search.OnlineSearchResultArgument
 import com.cinevagroup.musicplay.ui.screens.search.OnlineSearchResultRoute
@@ -82,18 +80,6 @@ fun NavGraphBuilder.navigationBuilder(
     }
     musicPlayComposable("stats") {
         StatsScreen(navController)
-    }
-    musicPlayComposable("news") {
-        NewsScreen(navController)
-    }
-    musicPlayComposable(
-        route = "view_news/{newsId}",
-        arguments =
-            listOf(
-                navArgument("newsId") { type = NavType.StringType },
-            ),
-    ) {
-        ViewNewsScreen(navController)
     }
     musicPlayComposable(
         route = "year_in_music?year={year}",

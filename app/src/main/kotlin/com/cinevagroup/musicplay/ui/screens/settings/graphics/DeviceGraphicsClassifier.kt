@@ -70,6 +70,11 @@ class DeviceGraphicsClassifier @Inject constructor(
             return GraphicsPreset.LOW
         }
 
+        val soc = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) Build.SOC_MODEL.lowercase(java.util.Locale.ROOT) else ""
+        if (soc.contains("mt6789") || soc.contains("helio") || soc.contains("g99")) {
+            return GraphicsPreset.LOW
+        }
+
         val memoryInfo = ActivityManager.MemoryInfo()
         activityManager.getMemoryInfo(memoryInfo)
 

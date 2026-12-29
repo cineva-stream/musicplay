@@ -5,6 +5,11 @@
 package com.cinevagroup.musicplay.ui.player.player_0
 
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -275,5 +280,98 @@ internal fun MiniPlayerContentInternal(
                 translationX = 24.dp.toPx() * t
             }
         )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun CircleMiniPlayer(
+    state: PlayerUiState,
+    playbackProgress: StateFlow<Long>,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    isVisible: Boolean = true,
+) {
+    val context = LocalContext.current
+    val haptics = rememberMusicPlayHaptics()
+    var progressMs by remember { mutableLongStateOf(playbackProgress.value) }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(isVisible, playbackProgress, lifecycleOwner) {
+        if (!isVisible) return@LaunchedEffect
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            playbackProgress.collect { progressMs = it }
+        }
+    }
+
+    val infiniteTransition = rememberInfiniteTransition(label = "CircleMiniPlayerSpin")
+    val rotationAngle by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 360f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 8000, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart,
+        ),
+        label = "SpinAngle",
+    )
+    val effectiveRotation = if (state.isPlaying && isVisible) rotationAngle else 0f
+
+    Box(
+        modifier = modifier
+            .size(54.dp)
+            .clip(CircleShape)
+            .clickable(onClick = {
+                haptics.click()
+                onClick()
+            }),
+        contentAlignment = Alignment.Center,
+    ) {
+        CircularWavyProgressIndicator(
+            progress = {
+                val duration = state.durationMs
+                if (duration > 0L) {
+                    (progressMs.toFloat() / duration).coerceIn(0f, 1f)
+                } else {
+                    0f
+                }
+            },
+            modifier = Modifier.fillMaxSize(),
+            trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
+            waveSpeed = if (state.isPlaying && isVisible) WavyProgressIndicatorDefaults.CircularWavelength else 0.dp,
+        )
+
+        Box(
+            modifier = Modifier
+                .size(44.dp)
+                .clip(CircleShape)
+                .graphicsLayer { rotationZ = effectiveRotation },
+        ) {
+            val targetUrl = state.coverUrl.takeIf { it.isNotBlank() }
+            if (targetUrl == null) {
+                Image(
+                    painter = painterResource(id = state.placeholderResId),
+                    contentDescription = stringResource(R.string.mini_album_art),
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop,
+                )
+            } else {
+                val request = remember(targetUrl) {
+                    ImageRequest.Builder(context)
+                        .data(targetUrl)
+                        .size(96)
+                        .allowHardware(true)
+                        .memoryCacheKey("mini:$targetUrl")
+                        .diskCacheKey("mini:$targetUrl")
+                        .build()
+                }
+                AsyncImage(
+                    model = request,
+                    contentDescription = stringResource(R.string.mini_album_art),
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop,
+                    error = painterResource(id = state.placeholderResId),
+                )
+            }
+        }
     }
 }

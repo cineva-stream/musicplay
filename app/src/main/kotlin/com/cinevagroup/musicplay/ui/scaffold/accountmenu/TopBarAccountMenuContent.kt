@@ -54,12 +54,10 @@ internal fun TopBarAccountMenuContent(
     accountName: String,
     onNavigateProfile: () -> Unit,
     onNavigateHistory: () -> Unit,
-    onNavigateNews: () -> Unit,
     onNavigateNewRelease: () -> Unit,
     onNavigateSettings: () -> Unit,
     modifier: Modifier = Modifier,
     accentColor: Color? = null,
-    hasUnreadNews: Boolean = false,
     hasUpdate: Boolean = false,
 ) {
     val tokens = LocalMusicPlayDesignTokens.current
@@ -207,13 +205,6 @@ internal fun TopBarAccountMenuContent(
         icon = painterResource(R.drawable.history),
         title = stringResource(R.string.history),
         onClick = onNavigateHistory,
-    )
-
-    TopBarDropdownMenuItem(
-        icon = painterResource(R.drawable.newspaper),
-        title = stringResource(R.string.news),
-        badge = hasUnreadNews,
-        onClick = onNavigateNews,
     )
 
     TopBarDropdownMenuItem(

@@ -65,8 +65,6 @@ import com.cinevagroup.musicplay.ui.component.LocalPreferenceGroupPosition
 import com.cinevagroup.musicplay.ui.component.PreferenceEntry
 import com.cinevagroup.musicplay.ui.component.PreferenceGroupPosition
 import com.cinevagroup.musicplay.ui.component.SwitchPreference
-import com.cinevagroup.musicplay.ui.screens.audiolab.quality.MonochromeConfigSheet
-import com.cinevagroup.musicplay.ui.screens.audiolab.quality.QobuzConfigSheet
 import com.cinevagroup.musicplay.ui.screens.login.LoginScreen
 import com.cinevagroup.musicplay.ui.screens.onboarding.components.ExpressivePageHeader
 import com.cinevagroup.musicplay.ui.screens.onboarding.components.OnboardingContentMaxWidth
@@ -289,28 +287,7 @@ internal fun CustomizationPage(
         )
     }
 
-    if (activeLosslessSheet == "monochrome") {
-        MonochromeConfigSheet(enableMonochrome, onEnableMonochromeChange, monochromeServers, onMonochromeServersChange) { activeLosslessSheet = null }
-    }
 
-    if (activeLosslessSheet == "qbdlx") {
-        QobuzConfigSheet(
-            enabled = enableQobuz,
-            onEnabledChange = onEnableQobuzChange,
-            connectedEmail = qobuzAccountState.connectedEmail,
-            isLoading = qobuzAccountState.isLoading,
-            error = qobuzAccountState.error,
-            onConnect = qobuzAccountViewModel::connect,
-            onDisconnect = qobuzAccountViewModel::disconnect,
-            onClearError = qobuzAccountViewModel::clearError,
-            appId = qobuzAppId,
-            onAppIdChange = onQobuzAppIdChange,
-            appSecret = qobuzAppSecret,
-            onAppSecretChange = onQobuzAppSecretChange,
-            userAuthToken = qobuzUserAuthToken,
-            onUserAuthTokenChange = onQobuzUserAuthTokenChange,
-        ) { activeLosslessSheet = null }
-    }
 
     if (showWebViewLogin) {
         Dialog(

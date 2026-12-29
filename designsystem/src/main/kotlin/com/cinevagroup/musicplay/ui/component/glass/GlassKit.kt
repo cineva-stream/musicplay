@@ -209,11 +209,11 @@ fun Modifier.glassRoot(
         state.renderNode = node
 
         onDrawWithContent {
+            val active = isActive()
             val drawContextCanvas = drawContext.canvas
             val hasDisplayList = node != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
                 glassNodeHasContent(node)
-            if (node != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-                (isActive() || !hasDisplayList) &&
+            if (active && node != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
                 drawContextCanvas.nativeCanvas.isHardwareAccelerated
             ) {
                 val nativeCanvas = glassNodeBeginRecording(node)

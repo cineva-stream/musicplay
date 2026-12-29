@@ -85,16 +85,7 @@ fun buildSettingsGroups(
                             transformKey = "settings-player",
                             onClick = { navController.navigate("settings/player") },
                         ),
-                        SettingsItem(
-                            key = "audio_lab",
-                            icon = painterResource(R.drawable.equalizer),
-                            iconRes = R.drawable.equalizer,
-                            title = stringResource(R.string.audio_lab_title),
-                            subtitle = stringResource(R.string.audio_lab_subtitle),
-                            accentColor = MaterialTheme.colorScheme.secondary,
-                            transformKey = "settings-audio_lab",
-                            onClick = { navController.navigate("settings/audio_lab") },
-                        ),
+
                         SettingsItem(
                             key = "content",
                             icon = painterResource(R.drawable.language),
@@ -129,25 +120,7 @@ fun buildSettingsGroups(
             ),
         )
 
-        // Группа 4: Сеть и сервисы (2 элемента)
-        add(
-            SettingsGroup(
-                title = stringResource(R.string.settings_section_network),
-                items =
-                    listOf(
-                        SettingsItem(
-                            key = "internet",
-                            icon = painterResource(R.drawable.wifi_proxy),
-                            iconRes = R.drawable.wifi_proxy,
-                            title = stringResource(R.string.internet),
-                            subtitle = stringResource(R.string.settings_internet_subtitle),
-                            accentColor = MaterialTheme.colorScheme.tertiary,
-                            transformKey = "settings-internet",
-                            onClick = { navController.navigate("settings/internet") },
-                        ),
-                    ),
-            ),
-        )
+
 
         // Группа 5: О системе и приложении (2-3 элемента)
         add(

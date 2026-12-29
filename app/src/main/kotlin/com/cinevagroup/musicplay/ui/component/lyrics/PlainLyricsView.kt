@@ -102,12 +102,19 @@ internal fun PlainLyricLineItem(
             textColor
         }
 
+    val onClickLambda = remember(line.selectionId, onLineClicked) {
+        { onLineClicked(line.selectionId) }
+    }
+    val onLongClickLambda = remember(line.selectionId, onLinePressed) {
+        { onLinePressed(line.selectionId) }
+    }
+
     val modifier = Modifier
         .fillMaxWidth()
         .heightIn(min = 48.dp)
         .combinedClickable(
-            onClick = { onLineClicked(line.selectionId) },
-            onLongClick = { onLinePressed(line.selectionId) },
+            onClick = onClickLambda,
+            onLongClick = onLongClickLambda,
         )
         .padding(vertical = 8.dp)
 

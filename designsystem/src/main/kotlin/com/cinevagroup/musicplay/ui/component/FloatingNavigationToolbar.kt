@@ -6,14 +6,18 @@ package com.cinevagroup.musicplay.ui.component
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.res.painterResource
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -83,6 +87,8 @@ fun FloatingNavigationToolbar(
     onMusicRecognitionClick: (() -> Unit)? = null,
     musicRecognitionContentDescription: String = "",
     onMusicTogetherClick: (() -> Unit)? = null,
+    isCollapsedCircle: Boolean = false,
+    onExpandClick: () -> Unit = {},
     isSelected: (Screens) -> Boolean,
     onItemClick: (Screens, Boolean) -> Unit,
     onSearchItemDoubleClick: (() -> Unit)? = null,
@@ -227,61 +233,82 @@ fun FloatingNavigationToolbar(
                 modifier = Modifier.matchParentSize(),
             )
         }
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = NavigationBarInnerPaddingHorizontal),
-            contentAlignment = Alignment.CenterStart,
-        ) {
-            NavigationDragSelectorOverlay(
-                selectorState = gestureState.selectorState,
-                accentColor = accentColor,
-            )
-
-            Row(
+        if (isCollapsedCircle) {
+            Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .navigationTabDragGestures(gestureState),
-                verticalAlignment = Alignment.CenterVertically,
+                    .clickable(onClick = {
+                        haptics.click()
+                        onExpandClick()
+                    }),
+                contentAlignment = Alignment.Center,
             ) {
-                items.forEach { screen ->
-                    val selected = isSelected(screen)
-                    NavigationTabItem(
-                        screen = screen,
-                        selected = selected,
-                        pureBlack = pureBlack,
-                        drawSelector = false,
-                        isDragging = gestureState.isDragging,
-                        onClick = {
-                            if (!selected) {
-                                haptics.segmentTick()
-                            }
-                            gestureState.selectorState.onTabTap(screen, selected)
-                        },
-                        onDoubleClick = remember(screen, onSearchItemDoubleClick) {
-                            if (screen == Screens.Search) onSearchItemDoubleClick else null
-                        },
-                    )
-                }
+                Icon(
+                    painter = painterResource(com.cinevagroup.musicplay.designsystem.R.drawable.ic_arrow_right),
+                    contentDescription = "Expand Navigation",
+                    tint = accentColor,
+                    modifier = Modifier
+                        .size(24.dp)
+                        .graphicsLayer { rotationZ = 180f },
+                )
+            }
+        } else {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = NavigationBarInnerPaddingHorizontal),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                NavigationDragSelectorOverlay(
+                    selectorState = gestureState.selectorState,
+                    accentColor = accentColor,
+                )
 
-                if (hasOverflow) {
-                    Box(
-                        modifier = Modifier
-                            .padding(
-                                start = NavigationBarOverflowPaddingHorizontal,
-                                end = NavigationBarOverflowPaddingHorizontal,
-                            )
-                            .wrapContentSize(),
-                    ) {
-                        ToolbarOverflowMenu(
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .navigationTabDragGestures(gestureState),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    items.forEach { screen ->
+                        val selected = isSelected(screen)
+                        NavigationTabItem(
+                            screen = screen,
+                            selected = selected,
                             pureBlack = pureBlack,
-                            onShuffleClick = onShuffleClick,
-                            shuffleIconRes = shuffleIconRes,
-                            shuffleContentDescription = shuffleContentDescription,
-                            onMusicRecognitionClick = onMusicRecognitionClick,
-                            musicRecognitionContentDescription = musicRecognitionContentDescription,
-                            onMusicTogetherClick = onMusicTogetherClick,
+                            drawSelector = false,
+                            isDragging = gestureState.isDragging,
+                            onClick = {
+                                if (!selected) {
+                                    haptics.segmentTick()
+                                }
+                                gestureState.selectorState.onTabTap(screen, selected)
+                            },
+                            onDoubleClick = remember(screen, onSearchItemDoubleClick) {
+                                if (screen == Screens.Search) onSearchItemDoubleClick else null
+                            },
                         )
+                    }
+
+                    if (hasOverflow) {
+                        Box(
+                            modifier = Modifier
+                                .padding(
+                                    start = NavigationBarOverflowPaddingHorizontal,
+                                    end = NavigationBarOverflowPaddingHorizontal,
+                                )
+                                .wrapContentSize(),
+                        ) {
+                            ToolbarOverflowMenu(
+                                pureBlack = pureBlack,
+                                onShuffleClick = onShuffleClick,
+                                shuffleIconRes = shuffleIconRes,
+                                shuffleContentDescription = shuffleContentDescription,
+                                onMusicRecognitionClick = onMusicRecognitionClick,
+                                musicRecognitionContentDescription = musicRecognitionContentDescription,
+                                onMusicTogetherClick = onMusicTogetherClick,
+                            )
+                        }
                     }
                 }
             }

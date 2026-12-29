@@ -74,7 +74,12 @@ fun rememberMusicPlayLyricsPositionMs(
                     continue
                 }
 
-                val frameNanos = withFrameNanos { it }
+                val frameNanos = if (isWordSynced) {
+                    withFrameNanos { it }
+                } else {
+                    delay(40L)
+                    System.nanoTime()
+                }
                 if (anchorFrameNanos == 0L) {
                     anchorFrameNanos = frameNanos
                     anchorRawMs = rawMs
