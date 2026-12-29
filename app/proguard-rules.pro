@@ -1,4 +1,4 @@
-# Add project specific ProGuard rules here.
+﻿# Add project specific ProGuard rules here.
 # You can control the set of applied configuration files using the
 # proguardFiles setting in build.gradle.kts.
 #
@@ -172,3 +172,9 @@
     public void d(...);
     public void i(...);
 }
+
+# Material Components & Carousel R8 Fix
+-keep class com.google.android.material.carousel.** { *; }
+-dontwarn com.google.android.material.carousel.**
+-keep class com.google.android.material.** { *; }
+-dontwarn com.google.android.material.**
