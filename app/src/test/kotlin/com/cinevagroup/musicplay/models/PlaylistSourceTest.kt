@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.models
+package com.cinevagroup.musicplay.models
 
 import com.cinevagroup.musicplay.db.entities.PlaylistEntity
 import org.junit.Assert.assertEquals

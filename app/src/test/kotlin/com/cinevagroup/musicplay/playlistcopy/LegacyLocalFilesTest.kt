@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.playlistcopy
+package com.cinevagroup.musicplay.playlistcopy
 
 import com.cinevagroup.musicplay.models.MediaMetadata
 import org.junit.Assert.assertEquals

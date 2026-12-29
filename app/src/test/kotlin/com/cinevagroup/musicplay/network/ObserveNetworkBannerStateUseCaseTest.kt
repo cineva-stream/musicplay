@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.network
+package com.cinevagroup.musicplay.network
 
 import app.cash.turbine.test
 import kotlinx.coroutines.ExperimentalCoroutinesApi

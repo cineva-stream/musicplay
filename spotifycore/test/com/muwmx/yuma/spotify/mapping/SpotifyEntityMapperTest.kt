@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.spotify.mapping
+package com.cinevagroup.musicplay.spotify.mapping
 
 import com.cinevagroup.musicplay.spotify.models.SpotifyAlbum
 import com.cinevagroup.musicplay.spotify.models.SpotifyImage

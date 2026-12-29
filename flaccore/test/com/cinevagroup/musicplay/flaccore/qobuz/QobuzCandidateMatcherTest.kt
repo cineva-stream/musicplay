@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.flaccore.qobuz
+package com.cinevagroup.musicplay.flaccore.qobuz
 
 import com.cinevagroup.musicplay.flaccore.model.TrackQuery
 import org.junit.Assert.assertEquals

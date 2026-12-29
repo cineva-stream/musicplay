@@ -1,4 +1,4 @@
-﻿/*
+/*
  * ArchiveTune (2026)
  * Â© Rukamori â€” github.com/rukamori
  * GPL-3.0 License | Contributors: see git history

@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.ui.player.player_0
+package com.cinevagroup.musicplay.ui.player.player_0
 
 import com.cinevagroup.musicplay.canvas.models.CanvasArtwork
 import org.junit.Assert.assertEquals

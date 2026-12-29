@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.spotify
+package com.cinevagroup.musicplay.spotify
 
 import com.cinevagroup.musicplay.spotify.matching.SpotifySearchScorer
 import com.cinevagroup.musicplay.spotify.matching.TrackMatcher

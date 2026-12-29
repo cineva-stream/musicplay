@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.ui.player.player_0
+package com.cinevagroup.musicplay.ui.player.player_0
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility

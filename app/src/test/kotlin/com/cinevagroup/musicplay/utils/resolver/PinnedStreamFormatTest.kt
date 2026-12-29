@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.utils.resolver
+package com.cinevagroup.musicplay.utils.resolver
 
 import io.mockk.every
 import io.mockk.mockk

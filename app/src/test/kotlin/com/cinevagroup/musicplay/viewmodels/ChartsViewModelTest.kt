@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.viewmodels
+package com.cinevagroup.musicplay.viewmodels
 
 import io.mockk.coEvery
 import io.mockk.mockkObject

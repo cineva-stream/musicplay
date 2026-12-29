@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.playback.resolvers
+package com.cinevagroup.musicplay.playback.resolvers
 
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking

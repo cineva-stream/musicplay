@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.flaccore.model
+package com.cinevagroup.musicplay.flaccore.model
 
 /*
  * Ported from Stash (GPL-3.0)

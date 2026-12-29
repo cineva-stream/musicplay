@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.spotify
+package com.cinevagroup.musicplay.spotify
 
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json

@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.flaccore.model
+package com.cinevagroup.musicplay.flaccore.model
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

@@ -1,4 +1,4 @@
-﻿# MusicPlay Development Guide
+# MusicPlay Development Guide
 
 This document provides standardized workflows for implementing common features, layers, and modules in MusicPlay.
 

@@ -1,4 +1,4 @@
-﻿/*
+/*
  * MusicPlay (2026) | Ported from Mochy-Music (GPL-3.0) — ui/player/SongCarousel.kt
  * GPL-3.0 License | Contributors: see git history
  */

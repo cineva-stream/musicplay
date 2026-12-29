@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.ui
+package com.cinevagroup.musicplay.ui
 
 import android.app.Application
 import io.mockk.coEvery

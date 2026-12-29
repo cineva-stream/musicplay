@@ -1,4 +1,4 @@
-﻿/*
+/*
  * MusicPlay (2026) | Modified work by Cineva Group
  * Spotui / ArchiveTune (2026) | Original work by © Spotui & Rukamori
  * GPL-3.0 License | Contributors: see git history

@@ -1,4 +1,4 @@
-﻿/*
+/*
  * MusicPlay (2026) | Modified work by Cineva Group
  * Ported from Mochy-Music (GPL-3.0) — ui/player/LikeBurst.kt
  * GPL-3.0 License | Contributors: see git history

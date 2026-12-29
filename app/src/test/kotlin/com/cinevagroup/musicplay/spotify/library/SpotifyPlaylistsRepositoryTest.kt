@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.spotify.library
+package com.cinevagroup.musicplay.spotify.library
 
 import io.mockk.coEvery
 import io.mockk.coVerify

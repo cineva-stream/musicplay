@@ -1,4 +1,4 @@
-﻿# Architectural Decision Records (ADRs)
+# Architectural Decision Records (ADRs)
 
 This document records the major architectural, design, and technical decisions made for MusicPlay. 
 Each record captures the context, decision, rationale, and consequences of a key architectural choice.

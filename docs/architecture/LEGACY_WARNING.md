@@ -1,4 +1,4 @@
-﻿# LEGACY_WARNING — Fragile Zone Registry and Agent Freeze Policy
+# LEGACY_WARNING — Fragile Zone Registry and Agent Freeze Policy
 
 **Status:** Mandatory.
 **Purpose:** Registry of code that must not be refactored autonomously. This file is a shield against unsanctioned refactoring. It lists concrete mines: historical workarounds, god-objects, and ancestor legacy that is stable but fragile.

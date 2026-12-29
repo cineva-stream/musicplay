@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Copyright (C) 2026 Cineva Group <https://github.com/cineva-stream> (MusicPlay)
  *
  * This program is free software: you can redistribute it and/or modify

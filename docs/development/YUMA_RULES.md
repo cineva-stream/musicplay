@@ -1,4 +1,4 @@
-﻿# MusicPlay Rules
+# MusicPlay Rules
 
 This document defines the mandatory engineering rules for MusicPlay.
 

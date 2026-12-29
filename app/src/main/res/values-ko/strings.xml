@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="update_critical_title">필수 업데이트</string>
     <string name="update_soft_title">업데이트 가능</string>

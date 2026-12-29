@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.innertube
+package com.cinevagroup.musicplay.innertube
 
 import com.cinevagroup.musicplay.innertube.models.BrowseEndpoint
 import com.cinevagroup.musicplay.innertube.models.BrowseEndpoint.BrowseEndpointContextSupportedConfigs

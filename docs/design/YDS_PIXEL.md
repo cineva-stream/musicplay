@@ -1,4 +1,4 @@
-﻿# MusicPlay Design System — Tokenized & Pixel Art Theme (`YDS_PIXEL`)
+# MusicPlay Design System — Tokenized & Pixel Art Theme (`YDS_PIXEL`)
 
 **Status:** Active (branch `feat/ui-tokens-customizer`)  
 **Companion to:** [YDS.md](YDS.md)

@@ -1,4 +1,4 @@
-﻿# Contributing to MusicPlay
+# Contributing to MusicPlay
 
 Thanks for considering contributing to MusicPlay! 
 

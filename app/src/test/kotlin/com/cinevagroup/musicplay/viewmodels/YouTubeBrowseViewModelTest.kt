@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.viewmodels
+package com.cinevagroup.musicplay.viewmodels
 
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle

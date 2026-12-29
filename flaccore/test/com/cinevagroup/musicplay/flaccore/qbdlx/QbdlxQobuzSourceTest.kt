@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.flaccore.qbdlx
+package com.cinevagroup.musicplay.flaccore.qbdlx
 
 import io.mockk.coEvery
 import io.mockk.coVerify

@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.download
+package com.cinevagroup.musicplay.download
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

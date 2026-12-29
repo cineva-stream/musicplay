@@ -1,4 +1,4 @@
-﻿# MusicPlay Documentation
+# MusicPlay Documentation
 
 **Version:** 2.3 | **Last updated:** 2026-12-17
 

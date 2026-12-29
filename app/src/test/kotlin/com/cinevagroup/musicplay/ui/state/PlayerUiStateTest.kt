@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.ui.state
+package com.cinevagroup.musicplay.ui.state
 
 import io.mockk.every
 import io.mockk.mockkStatic

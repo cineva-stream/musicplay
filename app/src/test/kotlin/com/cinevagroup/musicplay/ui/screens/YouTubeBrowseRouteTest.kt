@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.ui.screens
+package com.cinevagroup.musicplay.ui.screens
 
 import com.cinevagroup.musicplay.ui.navigation.buildYouTubeBrowseRoute
 import org.junit.Assert.assertEquals

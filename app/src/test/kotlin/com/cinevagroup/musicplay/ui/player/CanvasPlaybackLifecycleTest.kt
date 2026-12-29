@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.ui.player
+package com.cinevagroup.musicplay.ui.player
 
 import androidx.media3.common.Player
 import java.lang.reflect.Proxy

@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.download
+package com.cinevagroup.musicplay.download
 
 import android.content.Context
 import android.net.Uri

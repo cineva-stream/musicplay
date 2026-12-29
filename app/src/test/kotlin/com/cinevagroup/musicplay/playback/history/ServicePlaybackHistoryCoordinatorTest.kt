@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.playback.history
+package com.cinevagroup.musicplay.playback.history
 
 import io.mockk.every
 import io.mockk.mockk

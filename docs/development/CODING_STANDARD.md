@@ -1,4 +1,4 @@
-﻿# MusicPlay Coding Standard
+# MusicPlay Coding Standard
 
 > Last updated: 2026-12-17 | Design System: YDS 2.3
 

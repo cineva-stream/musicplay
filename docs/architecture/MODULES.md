@@ -1,4 +1,4 @@
-﻿# MusicPlay Module Directory & Dependency Graph
+# MusicPlay Module Directory & Dependency Graph
 
 This document serves as the official reference for the modular structure of MusicPlay. It defines module categories, layer responsibilities, and explicit dependency rules to maintain architectural integrity and prevent circular dependencies.
 

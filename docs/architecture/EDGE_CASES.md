@@ -1,4 +1,4 @@
-﻿# EDGE_CASES — Playback and Network Boundary Scenarios (Happy Path Is Forbidden)
+# EDGE_CASES — Playback and Network Boundary Scenarios (Happy Path Is Forbidden)
 
 **Status:** Mandatory.
 **Purpose:** Agents must design from failure, not from the ideal scenario.

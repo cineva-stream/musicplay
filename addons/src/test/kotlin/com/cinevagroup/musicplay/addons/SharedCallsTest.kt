@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.addons
+package com.cinevagroup.musicplay.addons
 
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async

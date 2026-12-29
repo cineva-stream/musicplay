@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.flaccore.qbdlx
+package com.cinevagroup.musicplay.flaccore.qbdlx
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals

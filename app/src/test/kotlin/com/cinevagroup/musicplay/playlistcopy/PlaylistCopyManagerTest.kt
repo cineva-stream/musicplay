@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.playlistcopy
+package com.cinevagroup.musicplay.playlistcopy
 
 import io.mockk.coEvery
 import io.mockk.mockk

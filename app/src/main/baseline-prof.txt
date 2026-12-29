@@ -1,3 +1,3 @@
-﻿# App code compiled ahead of time at install/update via Baseline Profile.
+# App code compiled ahead of time at install/update via Baseline Profile.
 HSPLcom/cinevagroup/musicplay/**->**(**)**
 Lcom/cinevagroup/musicplay/**;

@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.playlistcopy
+package com.cinevagroup.musicplay.playlistcopy
 
 import io.ktor.client.statement.HttpResponse
 import io.mockk.coEvery

@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.spotify.matching
+package com.cinevagroup.musicplay.spotify.matching
 
 import com.cinevagroup.musicplay.spotify.models.SpotifySimpleArtist
 import com.cinevagroup.musicplay.spotify.models.SpotifyTrack

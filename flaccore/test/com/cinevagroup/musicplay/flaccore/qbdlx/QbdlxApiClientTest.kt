@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.flaccore.qbdlx
+package com.cinevagroup.musicplay.flaccore.qbdlx
 
 import kotlinx.coroutines.test.runTest
 import com.cinevagroup.musicplay.flaccore.FlacConfig

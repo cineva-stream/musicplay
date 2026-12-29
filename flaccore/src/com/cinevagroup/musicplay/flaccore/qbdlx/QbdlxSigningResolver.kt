@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.flaccore.qbdlx
+package com.cinevagroup.musicplay.flaccore.qbdlx
 
 /*
  * Ported from Stash (GPL-3.0)

@@ -1,4 +1,4 @@
-﻿// MusicPlay (2026) | Original work by Cineva Group / GPL-3.0 License
+// MusicPlay (2026) | Original work by Cineva Group / GPL-3.0 License
 
 package com.cinevagroup.musicplay.ui.player.player_0
 

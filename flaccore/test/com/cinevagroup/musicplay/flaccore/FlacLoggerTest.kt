@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.flaccore
+package com.cinevagroup.musicplay.flaccore
 
 import org.junit.Test
 

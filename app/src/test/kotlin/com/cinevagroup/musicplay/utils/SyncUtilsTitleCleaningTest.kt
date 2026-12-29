@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.utils
+package com.cinevagroup.musicplay.utils
 
 import com.cinevagroup.musicplay.spotify.SpotifyMapper
 import org.junit.Assert.assertEquals

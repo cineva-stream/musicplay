@@ -1,4 +1,4 @@
-﻿// Based on Mochy-Music (GPL-3.0) | Modified by Cineva Group for MusicPlay (2026)
+// Based on Mochy-Music (GPL-3.0) | Modified by Cineva Group for MusicPlay (2026)
 
 // RecapSnippetPlayer.kt
 //

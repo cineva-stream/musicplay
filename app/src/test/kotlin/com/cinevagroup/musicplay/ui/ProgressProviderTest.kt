@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.ui
+package com.cinevagroup.musicplay.ui
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals

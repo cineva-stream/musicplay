@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.playback.queues
+package com.cinevagroup.musicplay.playback.queues
 
 import android.net.Uri
 import android.os.Bundle

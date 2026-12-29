@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.playback
+package com.cinevagroup.musicplay.playback
 
 import androidx.media3.common.audio.SonicAudioProcessor
 import androidx.media3.common.util.UnstableApi

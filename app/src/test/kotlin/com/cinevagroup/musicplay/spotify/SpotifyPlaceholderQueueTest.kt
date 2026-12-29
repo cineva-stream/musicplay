@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.spotify
+package com.cinevagroup.musicplay.spotify
 
 import android.net.Uri
 import android.os.Bundle

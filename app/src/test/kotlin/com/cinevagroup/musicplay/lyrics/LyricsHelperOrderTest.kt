@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.lyrics
+package com.cinevagroup.musicplay.lyrics
 
 import android.content.Context
 import androidx.datastore.core.DataStore

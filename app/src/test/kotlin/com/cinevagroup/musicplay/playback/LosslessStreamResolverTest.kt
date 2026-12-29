@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.playback
+package com.cinevagroup.musicplay.playback
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay

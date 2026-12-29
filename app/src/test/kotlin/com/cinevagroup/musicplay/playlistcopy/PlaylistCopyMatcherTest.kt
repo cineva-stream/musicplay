@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.playlistcopy
+package com.cinevagroup.musicplay.playlistcopy
 
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking

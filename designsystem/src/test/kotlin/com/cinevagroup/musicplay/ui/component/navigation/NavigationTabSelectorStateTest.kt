@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.ui.component
+package com.cinevagroup.musicplay.ui.component
 
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher

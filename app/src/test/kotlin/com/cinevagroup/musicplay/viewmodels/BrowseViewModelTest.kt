@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.viewmodels
+package com.cinevagroup.musicplay.viewmodels
 
 import androidx.lifecycle.SavedStateHandle
 import io.mockk.coEvery

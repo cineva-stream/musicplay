@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.ui.menu.addtoplaylist
+package com.cinevagroup.musicplay.ui.menu.addtoplaylist
 
 import io.mockk.coEvery
 import io.mockk.coVerify

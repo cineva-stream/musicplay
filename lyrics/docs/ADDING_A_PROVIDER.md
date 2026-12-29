@@ -1,4 +1,4 @@
-﻿# Adding a New Lyrics Provider
+# Adding a New Lyrics Provider
 
 This guide walks you through adding a new lyrics source to this repository.
 

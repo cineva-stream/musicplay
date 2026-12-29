@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.spotify.matching
+package com.cinevagroup.musicplay.spotify.matching
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

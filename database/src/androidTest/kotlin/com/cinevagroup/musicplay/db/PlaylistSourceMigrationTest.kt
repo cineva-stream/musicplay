@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.db
+package com.cinevagroup.musicplay.db
 
 import android.content.Context
 import androidx.room.testing.MigrationTestHelper

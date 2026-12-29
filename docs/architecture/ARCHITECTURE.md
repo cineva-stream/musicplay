@@ -1,4 +1,4 @@
-﻿# MusicPlay Architecture Overview
+# MusicPlay Architecture Overview
 
 This document outlines the architectural blueprint of MusicPlay. The application is built following **Clean Architecture** principles combined with **Unidirectional Data Flow (UDF)**, ensuring high testability, feature isolation, and strict separation of concerns.
 

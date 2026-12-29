@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.innertube.library
+package com.cinevagroup.musicplay.innertube.library
 
 @JvmInline
 value class LibraryFilter(

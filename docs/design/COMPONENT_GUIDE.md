@@ -1,4 +1,4 @@
-﻿# MusicPlay UI Kit Component Guide
+# MusicPlay UI Kit Component Guide
 
 **Version:** 2.3  
 **Revision Date:** 2026-12-17  

@@ -1,4 +1,4 @@
-﻿/*
+/*
  * MusicPlay (2026) | Original work by Cineva Group
  * https://github.com/cineva-stream/MusicPlay
  * GPL-3.0 License | Contributors: see git history

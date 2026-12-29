@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.innertube
+package com.cinevagroup.musicplay.innertube
 
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow

@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.artist
+package com.cinevagroup.musicplay.artist
 
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async

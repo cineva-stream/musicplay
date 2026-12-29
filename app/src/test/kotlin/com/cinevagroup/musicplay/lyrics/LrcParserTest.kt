@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.lyrics
+package com.cinevagroup.musicplay.lyrics
 
 import com.cinevagroup.musicplay.lyrics.model.LyricsEntry
 import com.cinevagroup.musicplay.lyrics.parsing.LrcParser

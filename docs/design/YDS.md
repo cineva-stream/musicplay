@@ -1,4 +1,4 @@
-﻿# MusicPlay Design System (YDS)
+# MusicPlay Design System (YDS)
 
 **Version:** 2.3  
 **Revision Date:** 2026-12-17  

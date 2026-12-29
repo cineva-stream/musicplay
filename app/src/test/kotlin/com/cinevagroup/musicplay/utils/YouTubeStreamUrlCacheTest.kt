@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.utils
+package com.cinevagroup.musicplay.utils
 
 import android.util.Log
 import io.mockk.every

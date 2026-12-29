@@ -1,4 +1,4 @@
-﻿/*
+/*
  * MusicPlay (2026) | Unit tests for Metrolist-adapted counterpart & video matcher
  */
 

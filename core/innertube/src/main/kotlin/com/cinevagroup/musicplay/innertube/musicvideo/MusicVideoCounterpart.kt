@@ -1,4 +1,4 @@
-﻿/*
+/*
  * MusicPlay (2026) | Adapted from Metrolist (GPL-3.0)
  * https://github.com/MetrolistGroup/Metrolist
  */

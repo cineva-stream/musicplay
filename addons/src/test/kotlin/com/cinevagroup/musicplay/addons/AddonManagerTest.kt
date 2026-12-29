@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.addons
+package com.cinevagroup.musicplay.addons
 
 import io.mockk.coEvery
 import io.mockk.coVerify

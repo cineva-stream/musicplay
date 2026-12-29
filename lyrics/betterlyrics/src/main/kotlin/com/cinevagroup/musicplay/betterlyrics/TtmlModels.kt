@@ -1,4 +1,4 @@
-﻿/*
+/*
  * MusicPlay (2026) | Modified work by Cineva Group
  * ArchiveTune (2026)
  * © Rukamori — github.com/rukamori

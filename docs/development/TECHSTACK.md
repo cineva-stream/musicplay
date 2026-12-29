@@ -1,4 +1,4 @@
-﻿# TECHSTACK — Approved Technology Stack and Dependency Freeze Policy
+# TECHSTACK — Approved Technology Stack and Dependency Freeze Policy
 
 **Status:** Mandatory.
 **Purpose:** Hard boundary for AI agents. Forbids autonomous selection of technologies, libraries, and versions.

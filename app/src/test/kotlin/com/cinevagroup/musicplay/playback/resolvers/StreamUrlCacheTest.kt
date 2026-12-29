@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.playback.resolvers
+package com.cinevagroup.musicplay.playback.resolvers
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.playback.crossmix
+package com.cinevagroup.musicplay.playback.crossmix
 
 import com.cinevagroup.musicplay.constants.CrossmixTempoMatch
 import org.junit.Assert.assertEquals

@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.home.account
+package com.cinevagroup.musicplay.home.account
 
 import android.content.Context
 import androidx.datastore.core.DataStore

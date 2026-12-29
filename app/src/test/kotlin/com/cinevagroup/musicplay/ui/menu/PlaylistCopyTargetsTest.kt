@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.ui.menu
+package com.cinevagroup.musicplay.ui.menu
 
 import com.cinevagroup.musicplay.db.entities.Playlist
 import com.cinevagroup.musicplay.db.entities.PlaylistEntity

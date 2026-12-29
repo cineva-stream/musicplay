@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.ui.player.lyrics_0
+package com.cinevagroup.musicplay.ui.player.lyrics_0
 
 import org.junit.Test
 import org.junit.Assert.*

@@ -1,4 +1,4 @@
-﻿# MusicPlay Privacy Notice
+# MusicPlay Privacy Notice
 
 Last updated: 2026-12-17
 

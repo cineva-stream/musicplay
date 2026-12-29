@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Copyright 2026 Morphe | Adapted for MusicPlay
  * GPL-3.0 License
  */

@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.flaccore.streaming
+package com.cinevagroup.musicplay.flaccore.streaming
 
 import io.mockk.coEvery
 import io.mockk.mockk

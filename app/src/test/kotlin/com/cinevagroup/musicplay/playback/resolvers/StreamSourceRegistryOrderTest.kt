@@ -1,4 +1,4 @@
-﻿package com.cinevagroup.musicplay.playback.resolvers
+package com.cinevagroup.musicplay.playback.resolvers
 
 import kotlinx.coroutines.runBlocking
 import com.cinevagroup.musicplay.flaccore.streaming.FlacStreamRegistry
