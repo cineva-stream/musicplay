@@ -149,7 +149,7 @@ class BuildOnboardingUiStateUseCase
                         titleResId = R.string.onboarding_community_telegram_title,
                         descriptionResId = R.string.onboarding_community_telegram_desc,
                         iconResId = R.drawable.telegram,
-                        url = "https://github.com/cineva-stream/MusicPlay",
+                        url = "https://t.me/cineva_platform",
                     ),
                     OnboardingCommunityActionUiModel(
                         id = "donate",

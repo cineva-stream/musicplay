@@ -35,7 +35,7 @@ internal fun buildAboutUiModel(
             id = "telegram",
             iconResId = R.drawable.ic_telegram,
             labelResId = R.string.about_content_desc_telegram,
-            url = "https://github.com/cineva-stream/MusicPlay",
+            url = "https://t.me/cineva_platform",
         ),
         AboutLinkUiModel(
             id = "github",

@@ -25,7 +25,6 @@ import com.cinevagroup.musicplay.ui.screens.login.LOGIN_URL_ARGUMENT
 import com.cinevagroup.musicplay.ui.screens.login.LoginScreen
 import com.cinevagroup.musicplay.ui.screens.settings.AboutScreen
 import com.cinevagroup.musicplay.ui.screens.settings.AccountSettings
-import com.cinevagroup.musicplay.ui.screens.settings.AiIntegrationSettings
 import com.cinevagroup.musicplay.ui.screens.settings.AppearanceContract
 import com.cinevagroup.musicplay.ui.screens.settings.AppearanceSettings
 import com.cinevagroup.musicplay.ui.screens.settings.BackupAndRestore
@@ -39,7 +38,6 @@ import com.cinevagroup.musicplay.ui.screens.settings.HiddenPlaylistsScreen
 import com.cinevagroup.musicplay.ui.screens.settings.IconScreen
 import com.cinevagroup.musicplay.ui.screens.settings.IntegrationScreen
 import com.cinevagroup.musicplay.ui.screens.settings.InternetSettings
-import com.cinevagroup.musicplay.ui.screens.settings.LastFMSettings
 import com.cinevagroup.musicplay.ui.screens.settings.LyricsSettings
 import com.cinevagroup.musicplay.ui.screens.settings.MusicTogetherScreen
 import com.cinevagroup.musicplay.ui.screens.settings.PalettePickerScreen
@@ -130,14 +128,8 @@ internal fun NavGraphBuilder.settingsNavigationRoutes(
     musicPlayComposable("settings/spotify/transfer") {
         SpotifyTransferScreen(navController)
     }
-    musicPlayComposable("settings/ai_integration") {
-        AiIntegrationSettings(navController)
-    }
     musicPlayComposable("settings/music_together") {
         MusicTogetherScreen(navController)
-    }
-    musicPlayComposable("settings/lastfm") {
-        LastFMSettings(navController)
     }
     musicPlayComposable("settings/discord/experimental") {
         com.cinevagroup.musicplay.ui.screens.settings
