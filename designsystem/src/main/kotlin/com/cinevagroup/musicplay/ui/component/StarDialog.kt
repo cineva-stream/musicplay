@@ -1,5 +1,5 @@
 ﻿/*
- * MusicPlay (2026) | Modified work by MuwMix
+ * MusicPlay (2026) | Modified work by Cineva Group
  * ArchiveTune (2026) | Original work by © Rukamori
  * GPL-3.0 License | Contributors: see git history
  */
@@ -99,7 +99,7 @@ fun StarDialog(
                     .fillMaxWidth()
                     .height(52.dp)
                     .musicPlayClickable {
-                        uriHandler.openUri("https://github.com/MuwMx/MusicPlay")
+                        uriHandler.openUri("https://github.com/cineva-stream/MusicPlay")
                         onSupport()
                     }
                     .musicPlayHardShadow(shape = primaryShape, enabled = tokens.hardShadowEnabled)

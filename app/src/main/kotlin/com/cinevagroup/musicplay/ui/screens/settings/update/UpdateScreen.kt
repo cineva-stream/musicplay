@@ -1,5 +1,5 @@
 ﻿/*
- * MusicPlay (2026) | Modified work by MuwMix
+ * MusicPlay (2026) | Modified work by Cineva Group
  * ArchiveTune (2026) | Original work by © Rukamori
  * GPL-3.0 License | Contributors: see git history
  */
@@ -167,7 +167,7 @@ fun UpdateScreen(
         onDownloadApk = { if (!useInAppUpdateInstaller) openUpdateUrl(downloadUrl) else installUpdate(downloadUrl) },
         onCheckForUpdate = handleCheckForUpdate,
         onOpenChangelog = { navController.navigate("settings/changelog?channel=$updateChannel") },
-        onOpenAllReleases = { openUpdateUrl("https://github.com/MuwMx/MusicPlay/releases") },
+        onOpenAllReleases = { openUpdateUrl("https://github.com/cineva-stream/MusicPlay/releases") },
         latestCommit = latestCommit, onInstallNightly = { installUpdate(Updater.getLatestDownloadUrl()) },
         commits = commits, isLoadingCommits = isLoadingCommits, isExpanded = isExpanded, rotationAngle = rotationAngle,
         onToggleExpanded = { isExpanded = !isExpanded }, onCommitClick = { commit -> uriHandler.openUri(commit.url) },

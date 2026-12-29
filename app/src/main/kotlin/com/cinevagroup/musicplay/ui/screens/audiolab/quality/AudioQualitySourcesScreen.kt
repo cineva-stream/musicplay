@@ -1,5 +1,5 @@
 ﻿/*
- * MusicPlay (2026) | Modified work by MuwMix
+ * MusicPlay (2026) | Modified work by Cineva Group
  * GPL-3.0 License | Contributors: see git history
  */
 

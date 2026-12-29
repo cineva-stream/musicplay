@@ -90,8 +90,8 @@ Unless removed, app data remains on your device until:
 ## Project Contact
 
 For questions or corrections, use the project repository and issue tracker:
-- Repository: [https://github.com/MuwMx/MusicPlay](https://github.com/MuwMx/MusicPlay)
-- Issues: [https://github.com/MuwMx/MusicPlay/issues](https://github.com/MuwMx/MusicPlay/issues)
+- Repository: [https://github.com/cineva-stream/MusicPlay](https://github.com/cineva-stream/MusicPlay)
+- Issues: [https://github.com/cineva-stream/MusicPlay/issues](https://github.com/cineva-stream/MusicPlay/issues)
 
 ## Technical Appendix
 

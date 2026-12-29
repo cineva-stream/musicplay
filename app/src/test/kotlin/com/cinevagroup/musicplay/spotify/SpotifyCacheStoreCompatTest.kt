@@ -1,5 +1,5 @@
 ﻿/*
- * MusicPlay (2026) | Original work by MuwMix / GPL-3.0 License
+ * MusicPlay (2026) | Original work by Cineva Group / GPL-3.0 License
  */
 
 package com.cinevagroup.musicplay.spotify
@@ -48,7 +48,7 @@ class SpotifyCacheStoreCompatTest {
                 id = "pl-42",
                 name = "Night Drive",
                 description = "Synthwave mix",
-                owner = SpotifyPlaylistOwner(id = "user-1", displayName = "MuwMix"),
+                owner = SpotifyPlaylistOwner(id = "user-1", displayName = "Cineva Group"),
                 tracks = SpotifyPlaylistTracksRef(total = 1),
                 snapshotId = "snap-9",
             )
@@ -65,6 +65,6 @@ class SpotifyCacheStoreCompatTest {
 
         assertEquals(original, decoded)
         assertEquals("Night Drive", decoded.playlist?.name)
-        assertEquals("MuwMix", decoded.playlist?.owner?.displayName)
+        assertEquals("Cineva Group", decoded.playlist?.owner?.displayName)
     }
 }

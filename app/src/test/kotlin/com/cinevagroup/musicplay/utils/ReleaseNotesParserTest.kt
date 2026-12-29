@@ -1,5 +1,5 @@
 ﻿/*
- * MusicPlay (2026) | Modified work by MuwMix
+ * MusicPlay (2026) | Modified work by Cineva Group
  * ArchiveTune (2026) | Original work by © Rukamori
  * GPL-3.0 License | Contributors: see git history
  */
@@ -171,7 +171,7 @@ class ReleaseNotesParserTest {
         val notes =
             """
             ## ⚡ MusicPlay Canary (2026-10-21)
-            Automated test build from [`MuwMx/MusicPlay:main`](https://github.com/MuwMx/MusicPlay).
+            Automated test build from [`cineva-stream/MusicPlay:main`](https://github.com/cineva-stream/MusicPlay).
 
             > ⚠️ **Notice:** Contains experimental changes and works in progress.
             """.trimIndent()

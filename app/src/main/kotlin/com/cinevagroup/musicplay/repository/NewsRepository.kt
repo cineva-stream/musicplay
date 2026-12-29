@@ -1,5 +1,5 @@
 ﻿/*
- * MusicPlay (2026) | Modified work by MuwMix
+ * MusicPlay (2026) | Modified work by Cineva Group
  * ArchiveTune (2026) | Original work by © Rukamori
  * GPL-3.0 License | Contributors: see git history
  */
@@ -70,9 +70,9 @@ class NewsRepository
 
         private companion object {
              const val METADATA_URL =
-                "https://raw.githubusercontent.com/MuwMx/musicplay_news/main/metadata.json"
+                "https://raw.githubusercontent.com/cineva-stream/musicplay_news/main/metadata.json"
 
             const val CONTENT_BASE_URL =
-                "https://raw.githubusercontent.com/MuwMx/musicplay_news/main/content/"
+                "https://raw.githubusercontent.com/cineva-stream/musicplay_news/main/content/"
         }
     }

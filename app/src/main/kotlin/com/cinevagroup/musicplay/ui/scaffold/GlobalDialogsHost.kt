@@ -1,5 +1,5 @@
 ﻿/*
- * MusicPlay (2026) | Original work by MuwMix
+ * MusicPlay (2026) | Original work by Cineva Group
  * GPL-3.0 License | Contributors: see git history
  */
 
@@ -320,11 +320,11 @@ fun BoxScope.GlobalDialogsHost(
                 val releaseUrl =
                     if (latestUpdateChannel == UpdateChannel.DAILY_NIGHTLY) {
                         Updater.getLatestCanaryDownloadUrl().ifBlank {
-                            "https://github.com/MuwMx/MusicPlayCanary/releases/latest"
+                            "https://github.com/cineva-stream/MusicPlayCanary/releases/latest"
                         }
                     } else {
                         Updater.getLatestDownloadUrl().ifBlank {
-                            "https://github.com/MuwMx/MusicPlay/releases/latest"
+                            "https://github.com/cineva-stream/MusicPlay/releases/latest"
                         }
                     }
                 try {

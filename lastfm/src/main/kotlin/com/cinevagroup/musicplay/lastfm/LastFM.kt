@@ -1,5 +1,5 @@
 ﻿/*
- * MusicPlay (2026) | Modified work by MuwMix
+ * MusicPlay (2026) | Modified work by Cineva Group
  * ArchiveTune (2026) | Original work by © Rukamori
  * GPL-3.0 License | Contributors: see git history
  */
@@ -83,7 +83,7 @@ object LastFM {
         extra: Map<String, String> = emptyMap(),
         format: String = "json",
     ) {
-        headers.append(HttpHeaders.UserAgent, "MusicPlay (https://github.com/MuwMx/MusicPlay)")
+        headers.append(HttpHeaders.UserAgent, "MusicPlay (https://github.com/cineva-stream/MusicPlay)")
         val paramsForSig =
             mutableMapOf(
                 "method" to method,

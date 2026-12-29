@@ -1,5 +1,5 @@
 ﻿/*
- * MusicPlay (2026) | Modified work by MuwMix
+ * MusicPlay (2026) | Modified work by Cineva Group
  * ArchiveTune (2026) | Original work by © Rukamori
  * GPL-3.0 License | Contributors: see git history
  */
@@ -142,21 +142,21 @@ class BuildOnboardingUiStateUseCase
                         titleResId = R.string.support_development_star,
                         descriptionResId = R.string.onboarding_community_github_desc,
                         iconResId = R.drawable.ic_github,
-                        url = "https://github.com/MuwMx/MusicPlay",
+                        url = "https://github.com/cineva-stream/MusicPlay",
                     ),
                     OnboardingCommunityActionUiModel(
                         id = "telegram",
                         titleResId = R.string.onboarding_community_telegram_title,
                         descriptionResId = R.string.onboarding_community_telegram_desc,
                         iconResId = R.drawable.telegram,
-                        url = "https://t.me/musicplay",
+                        url = "https://github.com/cineva-stream/MusicPlay",
                     ),
                     OnboardingCommunityActionUiModel(
                         id = "donate",
                         titleResId = R.string.about_content_desc_donate,
                         descriptionResId = R.string.onboarding_community_donate_desc,
                         iconResId = R.drawable.coffee,
-                        url = "https://ko-fi.com/muwmix",
+                        url = "https://sociabuzz.com/cinevagroup/donate",
                     ),
                 )
         }

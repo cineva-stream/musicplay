@@ -1,5 +1,5 @@
 ﻿/*
- * MusicPlay (2026) | Modified work by MuwMix
+ * MusicPlay (2026) | Modified work by Cineva Group
  * ArchiveTune (2026) | Original work by © Rukamori
  * GPL-3.0 License | Contributors: see git history
  */
@@ -17,7 +17,7 @@ import com.cinevagroup.musicplay.about.AboutTranslationContributorCollection
 import com.cinevagroup.musicplay.currentBuildHash
 
 internal const val MaxDisplayedContributors = 20
-internal const val ContributorsReadMoreUrl = "https://github.com/MuwMx/MusicPlay/graphs/contributors"
+internal const val ContributorsReadMoreUrl = "https://github.com/cineva-stream/MusicPlay/graphs/contributors"
 
 internal fun buildAboutUiModel(
     contributorsState: AboutContributorsUiState,
@@ -35,32 +35,32 @@ internal fun buildAboutUiModel(
             id = "telegram",
             iconResId = R.drawable.ic_telegram,
             labelResId = R.string.about_content_desc_telegram,
-            url = "https://t.me/musicplay",
+            url = "https://github.com/cineva-stream/MusicPlay",
         ),
         AboutLinkUiModel(
             id = "github",
             iconResId = R.drawable.ic_github,
             labelResId = R.string.about_content_desc_github,
-            url = "https://github.com/MuwMx/MusicPlay",
+            url = "https://github.com/cineva-stream/MusicPlay",
         ),
         AboutLinkUiModel(
             id = "donate",
             iconResId = R.drawable.ic_coffe,
             labelResId = R.string.about_content_desc_donate,
-            url = "https://ko-fi.com/muwmix",
+            url = "https://sociabuzz.com/cinevagroup/donate",
         ),
     ),
     leadDeveloper = TeamMember(
         avatarUrl = "https://avatars.githubusercontent.com/u/138480557?v=4",
-        name = "MuwMix",
+        name = "Cineva Group",
         positionResId = R.string.about_position_lead_dev,
-        profileUrl = "https://github.com/MuwMx",
+        profileUrl = "https://github.com/cineva-stream",
         links = AboutLinkCollection.of(
             AboutLinkUiModel(
                 id = "github",
                 iconResId = R.drawable.ic_github,
                 labelResId = R.string.about_content_desc_github,
-                url = "https://github.com/MuwMx",
+                url = "https://github.com/cineva-stream",
             ),
         ),
     ),

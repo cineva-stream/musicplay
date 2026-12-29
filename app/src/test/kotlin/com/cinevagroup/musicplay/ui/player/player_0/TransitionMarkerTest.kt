@@ -1,5 +1,5 @@
 ﻿/*
- * Copyright (C) 2026 MuwMix <https://github.com/MuwMix> (MusicPlay)
+ * Copyright (C) 2026 Cineva Group <https://github.com/Cineva Group> (MusicPlay)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by

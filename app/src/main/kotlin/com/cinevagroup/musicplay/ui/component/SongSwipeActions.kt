@@ -1,6 +1,6 @@
 ﻿/*
  * Based on Mochy Music (GPL-3.0 License)
- * Adapted for MusicPlay (2026) by MuwMix / GPL-3.0 License
+ * Adapted for MusicPlay (2026) by Cineva Group / GPL-3.0 License
  */
 
 package com.cinevagroup.musicplay.ui.component

@@ -1,5 +1,5 @@
 ﻿/*
- * MusicPlay (2026) | Original work by MuwMix / GPL-3.0 License
+ * MusicPlay (2026) | Original work by Cineva Group / GPL-3.0 License
  */
 
 @file:OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)

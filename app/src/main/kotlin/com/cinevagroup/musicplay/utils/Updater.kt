@@ -1,5 +1,5 @@
 ﻿/*
- * MusicPlay (2026) | Modified work by MuwMix
+ * MusicPlay (2026) | Modified work by Cineva Group
  * ArchiveTune (2026) | Original work by © Rukamori
  * GPL-3.0 License | Contributors: see git history
  */
@@ -53,8 +53,8 @@ private data class ReleasesNetworkResult(
 object Updater {
     private val client = SharedHttpClients.newKtorClient()
     private const val ReleaseCacheCheckIntervalMs: Long = 6 * 60 * 60 * 1000L
-    private const val StableReleaseBaseUrl = "https://github.com/MuwMx/MusicPlay/releases"
-    private const val CanaryReleaseBaseUrl = "https://github.com/MuwMx/MusicPlayCanary/releases"
+    private const val StableReleaseBaseUrl = "https://github.com/cineva-stream/MusicPlay/releases"
+    private const val CanaryReleaseBaseUrl = "https://github.com/cineva-stream/MusicPlayCanary/releases"
     private val GitHubCanaryReleasesEtagKey = stringPreferencesKey("github_canary_releases_etag")
     private val GitHubCanaryReleasesJsonKey = stringPreferencesKey("github_canary_releases_json")
     private val GitHubCanaryReleasesLastCheckedAtKey = longPreferencesKey("github_canary_releases_last_checked_at")
@@ -400,7 +400,7 @@ object Updater {
         cachedEtag: String?,
         isCanary: Boolean = false,
     ): ReleasesNetworkResult {
-        val repo = if (isCanary) "MuwMx/MusicPlayCanary" else "MuwMx/MusicPlay"
+        val repo = if (isCanary) "cineva-stream/MusicPlayCanary" else "cineva-stream/MusicPlay"
         val response: HttpResponse =
             client.get("https://api.github.com/repos/$repo/releases?per_page=$perPage") {
                 headers {
@@ -608,9 +608,9 @@ object Updater {
     ): Result<List<GitCommit>> =
         runCatching {
             val url = if (branch.isNotBlank()) {
-                "https://api.github.com/repos/MuwMx/MusicPlay/commits?sha=$branch&per_page=$count"
+                "https://api.github.com/repos/cineva-stream/MusicPlay/commits?sha=$branch&per_page=$count"
             } else {
-                "https://api.github.com/repos/MuwMx/MusicPlay/commits?per_page=$count"
+                "https://api.github.com/repos/cineva-stream/MusicPlay/commits?per_page=$count"
             }
             val response = client.get(url) {
                 headers {

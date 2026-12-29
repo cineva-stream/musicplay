@@ -1,5 +1,5 @@
 ﻿/*
- * MusicPlay (2026) | Modified work by MuwMix
+ * MusicPlay (2026) | Modified work by Cineva Group
  * ArchiveTune (2026) | Original work by © Rukamori
  * GPL-3.0 License | Contributors: see git history
  */
@@ -467,9 +467,9 @@ class AboutAttributionRepository
         )
 
         private companion object {
-            const val GitHubCommitsUrl = "https://api.github.com/repos/MuwMx/MusicPlay/commits"
+            const val GitHubCommitsUrl = "https://api.github.com/repos/cineva-stream/MusicPlay/commits"
             const val GitHubTranslationResourceUrl =
-                "https://api.github.com/repos/MuwMx/MusicPlay/contents/app/src/main/res"
+                "https://api.github.com/repos/cineva-stream/MusicPlay/contents/app/src/main/res"
             const val TranslationResourceRoot = "app/src/main/res"
             const val TranslationResourcePrefix = "values-"
             const val TranslationCommitMessagePrefix = "Translated using Weblate"

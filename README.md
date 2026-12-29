@@ -19,12 +19,12 @@
   </p>
 
   <div>
-    <img src="https://img.shields.io/github/v/release/MuwMx/MusicPlay?style=for-the-badge&color=6366f1&labelColor=1e1e2e&logo=github" alt="Latest Release" />
-    <img src="https://img.shields.io/github/stars/MuwMx/MusicPlay?style=for-the-badge&color=6366f1&labelColor=1e1e2e&logo=github" alt="GitHub Stars" />
-    <img src="https://img.shields.io/github/downloads/MuwMx/MusicPlay/total?style=for-the-badge&color=6366f1&labelColor=1e1e2e&logo=github" alt="Downloads" />
+    <img src="https://img.shields.io/github/v/release/cineva-stream/MusicPlay?style=for-the-badge&color=6366f1&labelColor=1e1e2e&logo=github" alt="Latest Release" />
+    <img src="https://img.shields.io/github/stars/cineva-stream/MusicPlay?style=for-the-badge&color=6366f1&labelColor=1e1e2e&logo=github" alt="GitHub Stars" />
+    <img src="https://img.shields.io/github/downloads/cineva-stream/MusicPlay/total?style=for-the-badge&color=6366f1&labelColor=1e1e2e&logo=github" alt="Downloads" />
     <img src="https://img.shields.io/badge/License-GPLv3-6366f1?style=for-the-badge&logo=gnu&logoColor=white&labelColor=1e1e2e" alt="License: GPLv3" />
     <img src="https://img.shields.io/badge/Platform-Android%208.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white&labelColor=1e1e2e" alt="Android 8.0+" />
-    <a href="https://t.me/musicplay"><img src="https://img.shields.io/badge/Telegram-Community-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white&labelColor=1e1e2e" alt="Telegram" /></a>
+    <a href="https://github.com/cineva-stream/MusicPlay"><img src="https://img.shields.io/badge/Telegram-Community-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white&labelColor=1e1e2e" alt="Telegram" /></a>
     <a href="https://muwmx.github.io/musicplay-web/"><img src="https://img.shields.io/badge/Website-Live_Showcase-6366f1?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=1e1e2e" alt="Live Showcase" /></a>
   </div>
 
@@ -171,22 +171,22 @@ Requires **Android 8.0+ (`minSdk 26`)**.
     <tbody>
       <tr>
         <td align="center">
-          <a href="https://github.com/MuwMx/MusicPlay/releases/latest">
+          <a href="https://github.com/cineva-stream/MusicPlay/releases/latest">
             <img src="https://img.shields.io/badge/GitHub_Releases-Download_APK-7C4DFF?style=for-the-badge&logo=github" height="40" alt="GitHub Releases">
           </a>
         </td>
         <td align="center">
-          <a href="https://t.me/musicplay">
+          <a href="https://github.com/cineva-stream/MusicPlay">
             <img src="https://img.shields.io/badge/Telegram-Channel-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" height="40" alt="Get on Telegram">
           </a>
         </td>
         <td align="center">
-          <a href="https://github.com/MuwMx/MusicPlayCanary/releases">
+          <a href="https://github.com/cineva-stream/MusicPlayCanary/releases">
             <img src="https://img.shields.io/badge/MusicPlayCanary-Bleeding_Edge-FF6D00?style=for-the-badge&logo=git" height="40" alt="Canary Channel">
           </a>
         </td>
         <td align="center">
-          <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/MuwMx/MusicPlay">
+          <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/cineva-stream/MusicPlay">
             <img src="https://img.shields.io/badge/Obtainium-Auto_Updates-purple?style=for-the-badge&logo=android" height="40" alt="Add to Obtainium">
           </a>
         </td>
@@ -228,7 +228,7 @@ Translations are managed on [Hosted Weblate](https://hosted.weblate.org/engage/m
 Needs Android Studio with AGP 9.x support, JDK 21, and Android SDK 37 (`compileSdk` / `targetSdk` 37, `minSdk` 26).
 
 ```bash
-git clone [https://github.com/MuwMx/MusicPlay.git](https://github.com/MuwMx/MusicPlay.git)
+git clone [https://github.com/cineva-stream/MusicPlay.git](https://github.com/cineva-stream/MusicPlay.git)
 cd MusicPlay
 
 # GMS universal APK
@@ -256,8 +256,8 @@ If you are digging into the codebase, it is split into 22 modules using Jetpack 
 Bug reports, PRs, and translations are all welcome. Check [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR, or jump straight into [Weblate](https://hosted.weblate.org/engage/musicplay/) to help with localization.
 
 <div align="center">
-  <a href="https://github.com/MuwMx/MusicPlay/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=MuwMx/MusicPlay" alt="Contributors" />
+  <a href="https://github.com/cineva-stream/MusicPlay/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=cineva-stream/MusicPlay" alt="Contributors" />
   </a>
 </div>
 
@@ -290,8 +290,8 @@ MusicPlay is free and open source. If you want to buy me a coffee:
 ## 📈 Star History
 
 <p align="center">
-  <a href="https://star-history.com/#MuwMx/MusicPlay&Date">
-    <img src="https://api.star-history.com/svg?repos=MuwMx/MusicPlay&type=Date&theme=dark" alt="Star History Chart" width="100%" />
+  <a href="https://star-history.com/#cineva-stream/MusicPlay&Date">
+    <img src="https://api.star-history.com/svg?repos=cineva-stream/MusicPlay&type=Date&theme=dark" alt="Star History Chart" width="100%" />
   </a>
 </p>
 

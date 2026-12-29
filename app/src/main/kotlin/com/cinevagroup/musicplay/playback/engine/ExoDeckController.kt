@@ -1,9 +1,9 @@
 ﻿/*
- * MusicPlay (2026) | Original work by MuwMix / GPL-3.0 License
+ * MusicPlay (2026) | Original work by Cineva Group / GPL-3.0 License
  */
 
 /*
- * Copyright (C) 2026 MuwMix <https://github.com/MuwMx> (MusicPlay)
+ * Copyright (C) 2026 Cineva Group <https://github.com/cineva-stream> (MusicPlay)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by

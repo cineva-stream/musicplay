@@ -7,7 +7,7 @@ All translations are managed exclusively via **Hosted Weblate**. Please do not o
 👉 **[Join the translation team on Weblate](https://hosted.weblate.org/engage/musicplay/)**
 
 ## 🐛 Bug Reports & Feature Requests
-- Check existing [Issues](https://github.com/MuwMx/MusicPlay/issues) before opening a new one to avoid duplicates.
+- Check existing [Issues](https://github.com/cineva-stream/MusicPlay/issues) before opening a new one to avoid duplicates.
 - When reporting a playback or metadata bug, please attach your Android version, device model, and Logcat output if possible.
 
 ## 💻 Code Contributions
