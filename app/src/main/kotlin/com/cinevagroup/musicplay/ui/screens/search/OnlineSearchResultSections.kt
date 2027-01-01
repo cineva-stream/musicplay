@@ -113,6 +113,7 @@ internal fun OnlineSearchEmptyBlock() {
     MusicPlayEmptyState(
         title = stringResource(R.string.no_results_found),
         mood = MusicPlayMood.Search,
+        lottieRawRes = R.raw.lottie_search_empty,
     )
 }
 
@@ -132,6 +133,11 @@ internal fun OnlineSearchErrorBlock(
             when (error) {
                 SearchLoadError.OFFLINE -> MusicPlayMood.NoInternet
                 SearchLoadError.FAILED -> MusicPlayMood.Oops
+            },
+        lottieRawRes =
+            when (error) {
+                SearchLoadError.OFFLINE -> R.raw.lottie_no_internet
+                SearchLoadError.FAILED -> R.raw.lottie_search_empty
             },
         modifier = modifier,
         action = {

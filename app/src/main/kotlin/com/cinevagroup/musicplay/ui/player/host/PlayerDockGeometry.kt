@@ -34,12 +34,24 @@ internal object PlayerDockGeometry {
     fun sheetCollapsedOffset(
         safeBottomPadding: Dp,
         bottomBarHeight: Dp,
+        floatingToolbarBottomPadding: Dp = safeBottomPadding + com.cinevagroup.musicplay.ui.settings.SettingsDimensions.FloatingBarBottomSpacing,
+        pillHeight: Dp = FloatingToolbarHeight,
+    ): Dp = floatingToolbarBottomPadding + pillHeight
+
+    fun collapsedEndInset(
+        startInset: Dp,
+        availableWidth: Dp,
+        pillHeight: Dp = FloatingToolbarHeight,
+        isBarVisible: Boolean = true,
+        isNavExpanded: Boolean = false,
+        slotGap: Dp = PlayerDockDefaults.SlotGap,
     ): Dp {
-        val progress = if (FloatingToolbarHeight > 0.dp) {
-            (bottomBarHeight / FloatingToolbarHeight).coerceIn(0f, 1f)
-        } else 0f
-        val navContribution = (FloatingToolbarHeight + FloatingToolbarBottomPadding) * progress
-        return safeBottomPadding + navContribution + MiniPlayerBottomSpacing + MiniPlayerHeight
+        if (!isBarVisible) return startInset
+        if (isNavExpanded) {
+            val dockWidth = (availableWidth - startInset * 2).coerceAtLeast(pillHeight)
+            return startInset + (dockWidth - pillHeight).coerceAtLeast(0.dp)
+        }
+        return startInset + pillHeight + slotGap
     }
 
     fun sheetCollapsedBound(

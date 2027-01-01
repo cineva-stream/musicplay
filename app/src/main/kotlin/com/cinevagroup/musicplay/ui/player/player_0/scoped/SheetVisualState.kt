@@ -15,7 +15,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
-import com.cinevagroup.musicplay.ui.player.host.PlayerDockGeometry
+import com.cinevagroup.musicplay.constants.FloatingToolbarHeight
 import com.cinevagroup.musicplay.ui.state.PlayerSheetState
 
 internal data class SheetVisualState(
@@ -29,7 +29,7 @@ internal data class SheetVisualState(
     val playerContentActualBottomRadiusProvider: () -> Dp,
     /** Провайдеры для фазы отрисовки: читать внутри graphicsLayer. */
     val currentHorizontalPaddingStartPxProvider: () -> Float,
-    val currentHorizontalPaddingEndPxProvider: () -> Float
+    val currentHorizontalPaddingEndPxProvider: () -> Float,
 )
 
 @Composable
@@ -43,26 +43,27 @@ internal fun rememberSheetVisualState(
     currentSheetTranslationY: Animatable<Float, AnimationVector1D>,
     sheetCollapsedTargetY: Float,
     isPlaying: Boolean,
-    hasCurrentSong: Boolean
+    hasCurrentSong: Boolean,
+    collapsedMiniHeight: Dp = FloatingToolbarHeight,
+    collapsedHorizontalPaddingEnd: Dp = collapsedStateHorizontalPadding,
+    collapsedCornerRadius: Dp = collapsedMiniHeight / 2,
 ): SheetVisualState {
     val density = LocalDensity.current
 
-    val miniPlayerHeightDp = PlayerDockGeometry.miniPlayerHeight
-
-    val baseBottomPadding = remember(containerHeight, sheetCollapsedTargetY, density) {
+    val baseBottomPadding = remember(containerHeight, sheetCollapsedTargetY, density, collapsedMiniHeight) {
         val targetYDp = with(density) { sheetCollapsedTargetY.toDp() }
-        (containerHeight - miniPlayerHeightDp - targetYDp).coerceAtLeast(0.dp)
+        (containerHeight - collapsedMiniHeight - targetYDp).coerceAtLeast(0.dp)
     }
 
     val currentBottomPadding = 0.dp
 
-    val miniHeightPx = remember(density) { with(density) { miniPlayerHeightDp.toPx() } }
+    val miniHeightPx = remember(density, collapsedMiniHeight) { with(density) { collapsedMiniHeight.toPx() } }
     val containerHeightPx = remember(containerHeight, density) { with(density) { containerHeight.toPx() } }
     val predictiveBackCollapseProgressState = rememberUpdatedState(predictiveBackCollapseProgress)
 
     val visualSheetTranslationYProvider: () -> Float = remember(
         currentSheetTranslationY,
-        sheetCollapsedTargetY
+        sheetCollapsedTargetY,
     ) {
         {
             val progress = predictiveBackCollapseProgressState.value
@@ -77,11 +78,11 @@ internal fun rememberSheetVisualState(
         miniHeightPx,
         containerHeightPx,
         visualSheetTranslationYProvider,
-        sheetCollapsedTargetY
+        sheetCollapsedTargetY,
     ) {
         {
             if (showPlayerContentArea) {
-                val effectiveFraction = playerContentExpansionFraction.value * (1f - predictiveBackCollapseProgress)
+                val effectiveFraction = playerContentExpansionFraction.value * (1f - predictiveBackCollapseProgressState.value)
                 val safeFraction = effectiveFraction.coerceIn(0f, 1f)
                 val translationY = visualSheetTranslationYProvider()
 
@@ -89,7 +90,7 @@ internal fun rememberSheetVisualState(
                     val targetBottom = androidx.compose.ui.util.lerp(
                         sheetCollapsedTargetY + miniHeightPx,
                         containerHeightPx,
-                        safeFraction
+                        safeFraction,
                     )
                     (targetBottom - translationY).coerceAtLeast(0f)
                 } else {
@@ -101,22 +102,21 @@ internal fun rememberSheetVisualState(
         }
     }
 
-    // Радиус верхних углов: от 32.dp (свернут) до 0.dp (развернут)
     val overallSheetTopCornerRadiusProvider: () -> Dp = remember(
         showPlayerContentArea,
         playerContentExpansionFraction,
-        predictiveBackCollapseProgress
+        predictiveBackCollapseProgress,
+        collapsedCornerRadius,
     ) {
         {
-            val collapsedCornerTarget = 32.dp
             val expandedTarget = 0.dp
-            val effectiveFraction = playerContentExpansionFraction.value * (1f - predictiveBackCollapseProgress)
+            val effectiveFraction = playerContentExpansionFraction.value * (1f - predictiveBackCollapseProgressState.value)
             val safeFraction = effectiveFraction.coerceIn(0f, 1f)
 
             if (showPlayerContentArea) {
-                lerp(collapsedCornerTarget, expandedTarget, safeFraction)
+                lerp(collapsedCornerRadius, expandedTarget, safeFraction)
             } else {
-                collapsedCornerTarget
+                collapsedCornerRadius
             }
         }
     }
@@ -124,53 +124,69 @@ internal fun rememberSheetVisualState(
     val isPlayingState = rememberUpdatedState(isPlaying)
     val hasCurrentSongState = rememberUpdatedState(hasCurrentSong)
 
-    // Радиус нижних углов: от 32.dp (свернут) до 0.dp (развернут)
     val playerContentActualBottomRadiusProvider: () -> Dp = remember(
         showPlayerContentArea,
         playerContentExpansionFraction,
-        predictiveBackCollapseProgress
+        predictiveBackCollapseProgress,
+        collapsedCornerRadius,
     ) {
         {
-            val collapsedRadius = 32.dp
             val expandedTarget = 0.dp
-            val effectiveFraction = playerContentExpansionFraction.value * (1f - predictiveBackCollapseProgress)
+            val effectiveFraction = playerContentExpansionFraction.value * (1f - predictiveBackCollapseProgressState.value)
             val safeFraction = effectiveFraction.coerceIn(0f, 1f)
 
             if (showPlayerContentArea) {
-                lerp(collapsedRadius, expandedTarget, safeFraction)
+                lerp(collapsedCornerRadius, expandedTarget, safeFraction)
             } else {
                 if (!isPlayingState.value || !hasCurrentSongState.value) {
-                    32.dp
+                    collapsedCornerRadius
                 } else {
-                    collapsedRadius
+                    collapsedCornerRadius
                 }
             }
         }
     }
 
-    val collapsedStateHorizontalPaddingPx = remember(collapsedStateHorizontalPadding, density) {
+    val collapsedStateHorizontalPaddingStartPx = remember(collapsedStateHorizontalPadding, density) {
         with(density) { collapsedStateHorizontalPadding.toPx() }
     }
+    val collapsedStateHorizontalPaddingEndPx = remember(collapsedHorizontalPaddingEnd, density) {
+        with(density) { collapsedHorizontalPaddingEnd.toPx() }
+    }
 
-    // Провайдеры горизонтальных отступов (читаются в graphicsLayer)
     val currentHorizontalPaddingStartPxProvider: () -> Float = remember(
         showPlayerContentArea,
-        collapsedStateHorizontalPaddingPx,
+        collapsedStateHorizontalPaddingStartPx,
         playerContentExpansionFraction,
-        predictiveBackCollapseProgress
+        predictiveBackCollapseProgress,
     ) {
         {
             if (showPlayerContentArea) {
-                val effectiveFraction = playerContentExpansionFraction.value * (1f - predictiveBackCollapseProgress)
+                val effectiveFraction = playerContentExpansionFraction.value * (1f - predictiveBackCollapseProgressState.value)
                 val safeFraction = effectiveFraction.coerceIn(0f, 1f)
-                androidx.compose.ui.util.lerp(collapsedStateHorizontalPaddingPx, 0f, safeFraction)
+                androidx.compose.ui.util.lerp(collapsedStateHorizontalPaddingStartPx, 0f, safeFraction)
             } else {
-                collapsedStateHorizontalPaddingPx
+                collapsedStateHorizontalPaddingStartPx
             }
         }
     }
 
-    val currentHorizontalPaddingEndPxProvider: () -> Float = currentHorizontalPaddingStartPxProvider
+    val currentHorizontalPaddingEndPxProvider: () -> Float = remember(
+        showPlayerContentArea,
+        collapsedStateHorizontalPaddingEndPx,
+        playerContentExpansionFraction,
+        predictiveBackCollapseProgress,
+    ) {
+        {
+            if (showPlayerContentArea) {
+                val effectiveFraction = playerContentExpansionFraction.value * (1f - predictiveBackCollapseProgressState.value)
+                val safeFraction = effectiveFraction.coerceIn(0f, 1f)
+                androidx.compose.ui.util.lerp(collapsedStateHorizontalPaddingEndPx, 0f, safeFraction)
+            } else {
+                collapsedStateHorizontalPaddingEndPx
+            }
+        }
+    }
 
     return SheetVisualState(
         currentBottomPadding = currentBottomPadding,
@@ -180,6 +196,6 @@ internal fun rememberSheetVisualState(
         overallSheetTopCornerRadiusProvider = overallSheetTopCornerRadiusProvider,
         playerContentActualBottomRadiusProvider = playerContentActualBottomRadiusProvider,
         currentHorizontalPaddingStartPxProvider = currentHorizontalPaddingStartPxProvider,
-        currentHorizontalPaddingEndPxProvider = currentHorizontalPaddingEndPxProvider
+        currentHorizontalPaddingEndPxProvider = currentHorizontalPaddingEndPxProvider,
     )
 }

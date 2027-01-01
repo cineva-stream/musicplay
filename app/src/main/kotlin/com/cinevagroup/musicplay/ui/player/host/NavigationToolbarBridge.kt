@@ -7,6 +7,7 @@ package com.cinevagroup.musicplay.ui.player.host
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -30,7 +31,7 @@ import com.cinevagroup.musicplay.ui.settings.SettingsDimensions
 import com.cinevagroup.musicplay.ui.utils.LocalAppContentObscured
 
 @Composable
-internal fun BoxScope.NavigationToolbarBridge(
+internal fun NavigationToolbarBridge(
     barShape: Shape,
     navigationItems: List<Screens>,
     pureBlack: Boolean,
@@ -49,6 +50,9 @@ internal fun BoxScope.NavigationToolbarBridge(
     navBackStackEntry: NavBackStackEntry?,
     handlePrimaryNavigationClick: (Screens, Boolean) -> Unit,
     onSearchItemDoubleClick: () -> Unit,
+    expandProgressProvider: (() -> Float)? = null,
+    expandedContentWidth: Dp? = null,
+    onExpandClick: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val isObscured = LocalAppContentObscured.current.value
@@ -62,15 +66,12 @@ internal fun BoxScope.NavigationToolbarBridge(
         showBorder = !isMiniPlayerActive,
         blurEnabled = bottomNavigationBarHeight != 0.dp &&
             playerExpansionAnimatable.value < bottomNavigationBarHeight.coerceAtMost(navVisibleHeight) / navVisibleHeight,
-        visibilityFactor = scrollVisibilityFactor * (1f - playerExpansionAnimatable.value.coerceIn(0f, 1f)),
+        visibilityFactor = (1f - playerExpansionAnimatable.value.coerceIn(0f, 1f)),
         isObscured = isObscured,
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .align(Alignment.BottomCenter)
-                .padding(
-                    bottom = floatingToolbarBottomPadding,
-                ).height(navVisibleHeight),
+        expandProgressProvider = expandProgressProvider,
+        expandedContentWidth = expandedContentWidth,
+        onExpandClick = onExpandClick,
+        modifier = modifier.fillMaxSize(),
         onShuffleClick = onShuffleClick,
         shuffleIconRes = if (onShuffleClick != null) R.drawable.shuffle else null,
         shuffleContentDescription =

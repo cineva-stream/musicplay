@@ -28,7 +28,6 @@ import com.cinevagroup.musicplay.constants.CustomFontUriKey
 import com.cinevagroup.musicplay.constants.DarkModeKey
 import com.cinevagroup.musicplay.constants.DefaultOpenTabKey
 import com.cinevagroup.musicplay.constants.DisableBlurKey
-import com.cinevagroup.musicplay.constants.DotMatrixAccentsKey
 import com.cinevagroup.musicplay.constants.DynamicThemeKey
 import com.cinevagroup.musicplay.constants.FontPreferenceKey
 import com.cinevagroup.musicplay.constants.HeroCarouselRichCardsKey
@@ -49,9 +48,6 @@ import com.cinevagroup.musicplay.constants.ScreenOrientationKey
 import com.cinevagroup.musicplay.constants.ScrollCurveEnabledKey
 import com.cinevagroup.musicplay.constants.ShowHomeCategoryChipsKey
 import com.cinevagroup.musicplay.constants.ShowTagsInLibraryKey
-import com.cinevagroup.musicplay.constants.SplashOverlayEnabledKey
-import com.cinevagroup.musicplay.constants.SplashShapePreference
-import com.cinevagroup.musicplay.constants.SplashShapePreferenceKey
 import com.cinevagroup.musicplay.constants.SwipeLeftActionKey
 import com.cinevagroup.musicplay.constants.SwipeRightActionKey
 import com.cinevagroup.musicplay.constants.SwipeToSongKey
@@ -86,16 +82,6 @@ fun AppearanceSettings(navController: NavController) {
             defaultValue = DarkMode.AUTO,
         )
     val (pureBlack, onPureBlackChange) = rememberPreference(PureBlackKey, defaultValue = false)
-    val (splashOverlayEnabled, onSplashOverlayEnabledChange) =
-        rememberPreference(
-            SplashOverlayEnabledKey,
-            defaultValue = true,
-        )
-    val (splashShapePreference, onSplashShapePreferenceChange) =
-        rememberEnumPreference(
-            SplashShapePreferenceKey,
-            defaultValue = SplashShapePreference.LOGO,
-        )
     val (fontPreference, onFontPreferenceChange) =
         rememberEnumPreference(
             FontPreferenceKey,
@@ -103,7 +89,6 @@ fun AppearanceSettings(navController: NavController) {
         )
     val (customFontUri, onCustomFontUriChange) = rememberPreference(CustomFontUriKey, defaultValue = "")
     val (customFontName, onCustomFontNameChange) = rememberPreference(CustomFontNameKey, defaultValue = "")
-    val (dotMatrixAccents, onDotMatrixAccentsChange) = rememberPreference(DotMatrixAccentsKey, defaultValue = true)
     val (defaultOpenTab, onDefaultOpenTabChange) =
         rememberEnumPreference(
             DefaultOpenTabKey,
@@ -246,12 +231,9 @@ fun AppearanceSettings(navController: NavController) {
             darkMode = darkMode,
             useDarkTheme = useDarkTheme,
             pureBlack = pureBlack,
-            splashOverlayEnabled = splashOverlayEnabled,
-            splashShapePreference = splashShapePreference,
             fontPreference = fontPreference,
             customFontUri = customFontUri,
             customFontName = customFontName,
-            dotMatrixAccents = dotMatrixAccents,
             quickPicksDisplayMode = quickPicksDisplayMode,
             heroCarouselRichCards = heroCarouselRichCards,
             defaultOpenTab = defaultOpenTab,
@@ -283,12 +265,9 @@ fun AppearanceSettings(navController: NavController) {
                 onRandomThemeOnStartupChange = onRandomThemeOnStartupChange,
                 onDarkModeChange = onDarkModeChange,
                 onPureBlackChange = onPureBlackChange,
-                onSplashOverlayEnabledChange = onSplashOverlayEnabledChange,
-                onSplashShapePreferenceChange = onSplashShapePreferenceChange,
                 onNavigateCanvas = { navController.navigate(AppearanceContract.CANVAS_ROUTE) },
                 onFontPreferenceChange = onFontPreferenceChange,
                 onPickCustomFont = pickCustomFont,
-                onDotMatrixAccentsChange = onDotMatrixAccentsChange,
                 onQuickPicksDisplayModeChange = onQuickPicksDisplayModeChange,
                 onHeroCarouselRichCardsChange = onHeroCarouselRichCardsChange,
                 onDefaultOpenTabChange = onDefaultOpenTabChange,

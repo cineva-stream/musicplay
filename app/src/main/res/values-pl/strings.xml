@@ -429,7 +429,6 @@
     <string name="disable_blur">Wyłącz efekt zamazania</string>
     <string name="disable_animations">Wyłącz animacje</string>
     <string name="disable_animations_desc">Wyłącz większość animacji aplikacji. Zalecane dla słabszych urządzeń</string>
-    <string name="splash_shape_logo">Logo</string>
     <string name="random_home_background_on_startup">Losowy obrazek podczas startu</string>
     <string name="random_home_background_on_startup_desc">Wybierz inny obrazek tła za każdym razem, gdy aplikacja startuje</string>
     <string name="home_background_none">Żaden</string>
@@ -558,8 +557,6 @@
     <string name="theme">Motyw</string>
     <string name="enable_dynamic_theme">Włącz dynamiczny motyw</string>
     <string name="random_theme_on_startup">Losowy motyw podczas startu</string>
-    <string name="dot_matrix_accents">Akcenty kropkowe</string>
-    <string name="dot_matrix_accents_desc">Stosuj typografię o stałej szerokości jako akcent dla nagłówków i liczników</string>
     <string name="palette_midnight_navy">Północ</string>
     <string name="palette_sky_blue">Błękitny</string>
     <string name="palette_teal_wave">Morska fala</string>
@@ -600,12 +597,6 @@
     <string name="blur_nav_bar_desc">Zastosuj rozmycie w czasie rzeczywistym pod pływającym paskiem nawigacji, wyszukiwarką i panelami</string>
     <string name="blur_radius">Intensywność rozmycia</string>
     <string name="blur_radius_desc">Dostosuj intensywność rozmycia tła pływających paneli</string>
-    <string name="splash_overlay_enabled">Animacje ekranu powitalnego</string>
-    <string name="splash_overlay_enabled_desc">Pokaż animowany ekran powitalny podczas uruchamiania aplikacji</string>
-    <string name="splash_shape_preference">Kształt konstelacji na ekranie powitalnym</string>
-    <string name="splash_shape_preference_desc">Wybierz kształt konstelacji podczas uruchamiana</string>
-    <string name="splash_shape_bolt">Błyskawica</string>
-    <string name="splash_shape_random">Alternatywny</string>
     <string name="home_background">Tło ekrany głównego</string>
     <string name="home_background_tonal">Poświata tonalna</string>
     <string name="home_background_rings">Pierścienie</string>

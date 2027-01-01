@@ -14,7 +14,6 @@ import com.cinevagroup.musicplay.constants.PlayerBackgroundStyle
 import com.cinevagroup.musicplay.constants.PlayerDesignStyle
 import com.cinevagroup.musicplay.constants.QuickPicksDisplayMode
 import com.cinevagroup.musicplay.constants.ScreenOrientation
-import com.cinevagroup.musicplay.constants.SplashShapePreference
 import com.cinevagroup.musicplay.constants.ThumbnailCornerRadius
 import com.cinevagroup.musicplay.ui.component.SongSwipeAction
 import com.cinevagroup.musicplay.ui.settings.SettingsDimensions
@@ -52,12 +51,9 @@ data class AppearanceSettingsUiState(
     val darkMode: DarkMode = DarkMode.AUTO,
     val useDarkTheme: Boolean = false,
     val pureBlack: Boolean = false,
-    val splashOverlayEnabled: Boolean = true,
-    val splashShapePreference: SplashShapePreference = SplashShapePreference.LOGO,
     val fontPreference: AppFontPreference = AppFontPreference.DEFAULT,
     val customFontUri: String = "",
     val customFontName: String = "",
-    val dotMatrixAccents: Boolean = true,
     val quickPicksDisplayMode: QuickPicksDisplayMode = QuickPicksDisplayMode.HERO,
     val heroCarouselRichCards: Boolean = true,
     val defaultOpenTab: NavigationTab = NavigationTab.HOME,
@@ -91,11 +87,8 @@ data class AppearanceSettingsUiActions(
     val onRandomThemeOnStartupChange: (Boolean) -> Unit = {},
     val onDarkModeChange: (DarkMode) -> Unit = {},
     val onPureBlackChange: (Boolean) -> Unit = {},
-    val onSplashOverlayEnabledChange: (Boolean) -> Unit = {},
-    val onSplashShapePreferenceChange: (SplashShapePreference) -> Unit = {},
     val onFontPreferenceChange: (AppFontPreference) -> Unit = {},
     val onPickCustomFont: () -> Unit = {},
-    val onDotMatrixAccentsChange: (Boolean) -> Unit = {},
     val onQuickPicksDisplayModeChange: (QuickPicksDisplayMode) -> Unit = {},
     val onHeroCarouselRichCardsChange: (Boolean) -> Unit = {},
     val onDefaultOpenTabChange: (NavigationTab) -> Unit = {},

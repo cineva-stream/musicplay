@@ -21,6 +21,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -98,6 +99,10 @@ fun UnifiedPlayerSheetV2(
     onOpenQueue: () -> Unit = {},
     onCloseQueueClick: () -> Unit = {},
     dropState: MiniPlayerDropState = MiniPlayerDropState.Default,
+    isBarVisible: Boolean = true,
+    isNavExpanded: Boolean = false,
+    dockPillHeight: Dp = com.cinevagroup.musicplay.constants.FloatingToolbarHeight,
+    expandRequestCount: Int = 0,
     audioSignalPath: AudioSignalPathState = AudioSignalPathState(),
 ) {
     val density = LocalDensity.current
@@ -136,6 +141,15 @@ fun UnifiedPlayerSheetV2(
                 useRail = useRail,
             )
         }
+        val collapsedHorizontalEndInset = remember(maxWidth, collapsedHorizontalInset, dockPillHeight, isBarVisible, isNavExpanded) {
+            PlayerDockGeometry.collapsedEndInset(
+                startInset = collapsedHorizontalInset,
+                availableWidth = maxWidth,
+                pillHeight = dockPillHeight,
+                isBarVisible = isBarVisible,
+                isNavExpanded = isNavExpanded,
+            )
+        }
 
         val motionScope = rememberPlayerSheetMotionScope(
             state = state,
@@ -144,6 +158,8 @@ fun UnifiedPlayerSheetV2(
             bottomBarHeight = bottomBarHeight,
             useRail = useRail,
             collapsedHorizontalInset = collapsedHorizontalInset,
+            collapsedHorizontalEndInset = collapsedHorizontalEndInset,
+            collapsedMiniHeight = dockPillHeight,
             density = density,
             onExpansionFractionChanged = onExpansionFractionChanged,
             onCloseLyricsClick = onCloseLyricsClick,
@@ -155,6 +171,17 @@ fun UnifiedPlayerSheetV2(
         LaunchedEffect(motionScope) {
             snapshotFlow { motionScope.currentSheetState == PlayerSheetState.EXPANDED }
                 .collect { currentOnSheetExpandedChanged(it) }
+        }
+
+        val currentMotionScope by rememberUpdatedState(motionScope)
+        var lastHandledExpandRequestCount by remember { mutableIntStateOf(expandRequestCount) }
+        LaunchedEffect(expandRequestCount) {
+            if (expandRequestCount > lastHandledExpandRequestCount) {
+                lastHandledExpandRequestCount = expandRequestCount
+                if (currentMotionScope.currentSheetState == PlayerSheetState.COLLAPSED) {
+                    currentMotionScope.expand()
+                }
+            }
         }
 
         val isExpandedForTutorial by remember(motionScope) {
@@ -225,13 +252,12 @@ fun UnifiedPlayerSheetV2(
             isReady = state.isReady,
             isImmersive = remember { { currentIsImmersiveEnabled } },
             expansionFraction = remember(motionScope) { { motionScope.expansionFraction.value } },
-            collapsedYProvider = remember(motionScope, dropState, density) {
-                { motionScope.collapsedY + with(density) { dropState.slideOffset.toPx() } }
-            },
+            collapsedYProvider = remember(motionScope) { { motionScope.collapsedY } },
             collapsedHorizontalInsetPx = with(density) { collapsedHorizontalInset.toPx() },
             screenWidthPx = motionScope.screenWidthPx,
             screenHeightPx = motionScope.screenHeightPx,
             statusBarTopPx = statusBarTopPx,
+            isMiniCircle = isBarVisible && isNavExpanded,
         )
 
         val resolvedVideo = LocalResolvedTrackVideo.current ?: ResolvedTrackVideo()

@@ -6,6 +6,7 @@ package com.cinevagroup.musicplay.ui.player.player_0.buttons
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterExitState
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -79,6 +80,7 @@ fun MiniPlayerButtons(
     onAction: (PlayerAction) -> Unit,
     modifier: Modifier = Modifier,
     isLarge: Boolean = false,
+    contentColor: Color = Color.White,
 ) {
     val tokens = LocalMusicPlayDesignTokens.current
     val isPixelMode = tokens.pixelCornersEnabled
@@ -106,8 +108,13 @@ fun MiniPlayerButtons(
     ).copy(alpha = 1f)
     val pixelTopHighlight = Color.White.copy(alpha = if (isDark) 0.10f else 0.22f)
     val pixelRadiusDp = (tokens.cornerRadiusDp * 0.65f).coerceAtMost(10f)
-    val sideIconTint = if (isPixelMode) colorScheme.onSurface else Color.White
-    val centerIconTint = if (isPixelMode) pixelCenterOnColor else Color.White
+    val animatedContentColor by animateColorAsState(
+        targetValue = contentColor,
+        animationSpec = tween(durationMillis = 260),
+        label = "MiniPlayerButtonsContentColor",
+    )
+    val sideIconTint = if (isPixelMode) colorScheme.onSurface else animatedContentColor
+    val centerIconTint = if (isPixelMode) pixelCenterOnColor else animatedContentColor
 
     val sideButtonStyle: Modifier = if (isPixelMode) {
         Modifier.musicPlayPixelSurface(
@@ -121,8 +128,8 @@ fun MiniPlayerButtons(
     } else {
         Modifier
             .clip(CircleShape)
-            .background(Color.White.copy(alpha = SideBgAlpha), CircleShape)
-            .border(1.dp, Color.White.copy(alpha = SideBorderAlpha), CircleShape)
+            .background(animatedContentColor.copy(alpha = SideBgAlpha), CircleShape)
+            .border(1.dp, animatedContentColor.copy(alpha = SideBorderAlpha), CircleShape)
     }
 
     val centerButtonStyle: Modifier = if (isPixelMode) {
@@ -137,8 +144,8 @@ fun MiniPlayerButtons(
     } else {
         Modifier
             .clip(CircleShape)
-            .background(Color.White.copy(alpha = CenterBgAlpha), CircleShape)
-            .border(1.dp, Color.White.copy(alpha = CenterBorderAlpha), CircleShape)
+            .background(animatedContentColor.copy(alpha = CenterBgAlpha), CircleShape)
+            .border(1.dp, animatedContentColor.copy(alpha = CenterBorderAlpha), CircleShape)
     }
 
     Row(

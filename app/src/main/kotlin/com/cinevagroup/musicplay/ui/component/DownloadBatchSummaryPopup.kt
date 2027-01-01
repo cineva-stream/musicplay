@@ -281,12 +281,20 @@ private fun DownloadBatchBannerCard(
                         .background(iconContainerColor),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(
-                    painter = painterResource(statusIconRes),
-                    contentDescription = null,
-                    tint = iconTint,
-                    modifier = Modifier.size(20.dp),
-                )
+                if (state is DownloadPopupState.Summary && !hasFailures) {
+                    LottieView(
+                        rawRes = R.raw.lottie_download_success,
+                        modifier = Modifier.size(32.dp),
+                        iterations = 1,
+                    )
+                } else {
+                    Icon(
+                        painter = painterResource(statusIconRes),
+                        contentDescription = null,
+                        tint = iconTint,
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.width(12.dp))

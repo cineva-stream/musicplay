@@ -33,6 +33,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.toShape
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -74,47 +75,21 @@ internal fun RecognitionTaskState(
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
         Box(
-            modifier = Modifier.size(192.dp),
+            modifier = Modifier.size(220.dp),
             contentAlignment = Alignment.Center,
         ) {
-            if (phase == RecognitionPhaseUi.Listening) {
-                CircularWavyProgressIndicator(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.primary,
-                    trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                )
-            }
-            Surface(
-                modifier = Modifier.size(152.dp),
-                shape = heroShape,
-                color =
-                    if (isLoading) {
-                        MaterialTheme.colorScheme.primaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.surfaceContainerHigh
-                    },
-                contentColor =
-                    if (isLoading) {
-                        MaterialTheme.colorScheme.onPrimaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    if (phase == RecognitionPhaseUi.Processing) {
-                        LoadingIndicator(
-                            modifier = Modifier.size(72.dp),
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        )
-                    } else {
-                        Icon(
-                            painter = painterResource(icon),
-                            contentDescription = null,
-                            modifier = Modifier.size(56.dp),
-                        )
-                    }
-                }
-            }
+            val composition by com.airbnb.lottie.compose.rememberLottieComposition(
+                com.airbnb.lottie.compose.LottieCompositionSpec.RawRes(R.raw.lottie_music_recognition)
+            )
+            val progress by com.airbnb.lottie.compose.animateLottieCompositionAsState(
+                composition = composition,
+                iterations = com.airbnb.lottie.compose.LottieConstants.IterateForever,
+            )
+            com.airbnb.lottie.compose.LottieAnimation(
+                composition = composition,
+                progress = { progress },
+                modifier = Modifier.size(200.dp),
+            )
         }
 
         title?.let {

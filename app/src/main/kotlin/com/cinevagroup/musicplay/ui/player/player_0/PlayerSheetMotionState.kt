@@ -151,6 +151,8 @@ internal fun rememberPlayerSheetMotionScope(
     bottomBarHeight: Dp,
     useRail: Boolean = false,
     collapsedHorizontalInset: Dp = FloatingToolbarHorizontalPadding,
+    collapsedHorizontalEndInset: Dp = collapsedHorizontalInset,
+    collapsedMiniHeight: Dp = com.cinevagroup.musicplay.constants.FloatingToolbarHeight,
     density: Density,
     onExpansionFractionChanged: (Float) -> Unit,
     onCloseLyricsClick: () -> Unit,
@@ -171,14 +173,17 @@ internal fun rememberPlayerSheetMotionScope(
 
     val rawNavBarsPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val safeBottomPadding = if (useRail) rawNavBarsPadding else YdsInsets.safeBottomPadding()
-    val miniHeightPx = with(density) { PlayerDockGeometry.miniPlayerHeight.toPx() }
+    val miniHeightPx = with(density) { collapsedMiniHeight.toPx() }
 
     val expandedY = 0f
 
+    val floatingToolbarBottomPadding = YdsInsets.floatingToolbarBottomPadding()
     val totalOffsetPx = with(density) {
         PlayerDockGeometry.sheetCollapsedOffset(
             safeBottomPadding = safeBottomPadding,
             bottomBarHeight = bottomBarHeight,
+            floatingToolbarBottomPadding = floatingToolbarBottomPadding,
+            pillHeight = collapsedMiniHeight,
         ).toPx()
     }
 
@@ -369,7 +374,10 @@ internal fun rememberPlayerSheetMotionScope(
         currentSheetTranslationY = translationY,
         sheetCollapsedTargetY = collapsedY,
         isPlaying = state.isPlaying,
-        hasCurrentSong = true
+        hasCurrentSong = true,
+        collapsedMiniHeight = collapsedMiniHeight,
+        collapsedHorizontalPaddingEnd = collapsedHorizontalEndInset,
+        collapsedCornerRadius = collapsedMiniHeight / 2,
     )
 
     val fullPlayerVisualState = rememberFullPlayerVisualState(

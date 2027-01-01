@@ -1016,11 +1016,6 @@
     <string name="no_hidden_playlists">非表示のプレイリストはない</string>
     <string name="unhide">再表示</string>
     <string name="playback_source">ソース</string>
-    <string name="splash_shape_preference">スプラッシュコンステレーション形状</string>
-    <string name="splash_shape_preference_desc">起動時に表示される星形を選択</string>
-    <string name="splash_shape_logo">ロゴ</string>
-    <string name="splash_shape_bolt">ライトニングボルト</string>
-    <string name="splash_shape_random">オルタネイト</string>
     <string name="home_background">ホーム背景</string>
     <string name="random_home_background_on_startup">起動時にランダム背景表示</string>
     <string name="random_home_background_on_startup_desc">アプリが起動するたびに異なるホーム背景を選択します</string>
@@ -1062,8 +1057,6 @@
     <string name="blur_nav_bar_desc">フローティングナビゲーションバー、検索、パネルの背景にリアルタイムのぼかし効果を適用する</string>
     <string name="blur_radius">ぼかし強度</string>
     <string name="blur_radius_desc">浮遊パネルの背景の毛の強度を調節して下さい</string>
-    <string name="splash_overlay_enabled">スプラッシュスクリーンアニメーション</string>
-    <string name="splash_overlay_enabled_desc">アプリ起動時にアニメーションスプラッシュ画面を表示する</string>
     <string name="audio_quality_highest">最大 (256 kbps)</string>
     <string name="clear_queue">キューを削除</string>
     <string name="clear_queue_desc">現在プレーしているトラックだけをキープ</string>

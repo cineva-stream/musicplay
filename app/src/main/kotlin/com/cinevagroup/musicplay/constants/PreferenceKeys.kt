@@ -34,17 +34,8 @@ val SettingsLayoutKey = stringPreferencesKey("settingsLayout")
 val DisablePlayerCoverAnimationsKey = booleanPreferencesKey("disablePlayerCoverAnimations")
 val MarqueeEnabledKey = booleanPreferencesKey("marqueeEnabled")
 val ScrollCurveEnabledKey = booleanPreferencesKey("scrollCurveEnabled")
-val SplashOverlayEnabledKey = booleanPreferencesKey("splashOverlayEnabled")
-val SplashShapePreferenceKey = stringPreferencesKey("splashShapePreference")
 val SplashParticleTierKey = stringPreferencesKey("splashParticleTier")
 val SplashParticleTierCeilingKey = stringPreferencesKey("splashParticleTierCeiling")
-
-enum class SplashShapePreference {
-    LOGO,
-    BOLT,
-    RING,
-    RANDOM,
-}
 val ForceHighRefreshRateKey = booleanPreferencesKey("forceHighRefreshRate")
 val ScreenOrientationKey = stringPreferencesKey("screenOrientation")
 
@@ -58,12 +49,7 @@ val UseSystemFontKey = booleanPreferencesKey("useSystemFont")
 val FontPreferenceKey = stringPreferencesKey("fontPreference")
 val CustomFontUriKey = stringPreferencesKey("customFontUri")
 val CustomFontNameKey = stringPreferencesKey("customFontName")
-val DotMatrixAccentsKey = booleanPreferencesKey("dotMatrixAccents")
 val UiDesignTokensKey = stringPreferencesKey("uiDesignTokens")
-val PixelMascotOverlayEnabledKey = booleanPreferencesKey("pixelMascotOverlayEnabled")
-val PixelMascotPosXFractionKey = floatPreferencesKey("pixelMascotPosXFraction")
-val PixelMascotPosYFractionKey = floatPreferencesKey("pixelMascotPosYFraction")
-val PixelMascotRestingOnFloorKey = booleanPreferencesKey("pixelMascotRestingOnFloor")
 val DefaultOpenTabKey = stringPreferencesKey("defaultOpenTab")
 val GridItemsSizeKey = stringPreferencesKey("gridItemSize")
 val SliderStyleKey = stringPreferencesKey("sliderStyle")

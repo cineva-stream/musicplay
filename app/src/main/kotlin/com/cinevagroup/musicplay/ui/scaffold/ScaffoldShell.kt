@@ -16,17 +16,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -38,17 +34,11 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.media3.common.PlaybackException
-import androidx.media3.common.Player
 import androidx.navigation.NavHostController
 import com.valentinilk.shimmer.LocalShimmerTheme
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.launch
 import com.cinevagroup.musicplay.AnimationLevel
-import com.cinevagroup.musicplay.R
 import com.cinevagroup.musicplay.LocalAnimationLevel
 import com.cinevagroup.musicplay.LocalAnimationsDisabled
 import com.cinevagroup.musicplay.LocalBlurDisabled
@@ -60,12 +50,9 @@ import com.cinevagroup.musicplay.SettingsLayout
 import com.cinevagroup.musicplay.constants.CropThumbnailToSquareKey
 import com.cinevagroup.musicplay.constants.DisableBlurKey
 import com.cinevagroup.musicplay.constants.HomeBackgroundStyle
-import com.cinevagroup.musicplay.constants.PixelMascotOverlayEnabledKey
 import com.cinevagroup.musicplay.constants.SearchSource
 import com.cinevagroup.musicplay.constants.SplashParticleTierCeilingKey
 import com.cinevagroup.musicplay.constants.SplashParticleTierKey
-import com.cinevagroup.musicplay.constants.SplashShapePreference
-import com.cinevagroup.musicplay.constants.SplashShapePreferenceKey
 import com.cinevagroup.musicplay.constants.SwipeToSongKey
 import com.cinevagroup.musicplay.constants.TransitionBlurKey
 import com.cinevagroup.musicplay.constants.UpdateChannel
@@ -85,8 +72,6 @@ import com.cinevagroup.musicplay.ui.component.MusicPlayPopupSheetHostState
 import com.cinevagroup.musicplay.ui.component.glass.GlassConfig
 import com.cinevagroup.musicplay.ui.component.glass.LocalGlassConfig
 import com.cinevagroup.musicplay.ui.component.glass.LocalGlassState
-import com.cinevagroup.musicplay.ui.component.mascot.MusicPlayGlobalMascotOverlay
-import com.cinevagroup.musicplay.ui.component.mascot.MusicPlayMascotDismissStore
 import com.cinevagroup.musicplay.ui.component.sheet.musicPlaySheetBackdropRecession
 import com.cinevagroup.musicplay.ui.settings.SettingsDimensions
 import com.cinevagroup.musicplay.utils.rememberEnumPreference
@@ -94,6 +79,7 @@ import com.cinevagroup.musicplay.utils.rememberPreference
 import com.cinevagroup.musicplay.ui.component.shimmer.ShimmerTheme
 import com.cinevagroup.musicplay.ui.component.splash.ParticleEngine
 import com.cinevagroup.musicplay.ui.component.splash.ParticleTier
+import com.cinevagroup.musicplay.ui.component.splash.LottieSplashOverlay
 import com.cinevagroup.musicplay.ui.component.splash.SplashOverlay
 import com.cinevagroup.musicplay.ui.component.splash.SplashRevealRiseDp
 import com.cinevagroup.musicplay.ui.component.splash.particleRipples
@@ -188,37 +174,6 @@ fun ScaffoldShell(
             null
         }
     }
-    val shouldPlayParticlesIntro = remember(isParticlesBg) {
-        isParticlesBg && splashEnabled && !splashDone
-    }
-    var previousSplashEnabled by remember { mutableStateOf(splashEnabled) }
-    val splashShapePreference by rememberEnumPreference(
-        SplashShapePreferenceKey,
-        defaultValue = SplashShapePreference.LOGO,
-    )
-    var previousSplashShape by remember { mutableStateOf(splashShapePreference) }
-    var previewReplayTrigger by remember { mutableIntStateOf(0) }
-    var showPreviewOverlay by remember { mutableStateOf(false) }
-    LaunchedEffect(splashEnabled) {
-        if (splashEnabled && !previousSplashEnabled) {
-            previewReplayTrigger++
-            if (homeBackgroundStyle != HomeBackgroundStyle.PARTICLES) {
-                showPreviewOverlay = true
-            }
-        }
-        previousSplashEnabled = splashEnabled
-    }
-    LaunchedEffect(splashShapePreference) {
-        if (splashShapePreference != previousSplashShape) {
-            previousSplashShape = splashShapePreference
-            if (splashEnabled) {
-                previewReplayTrigger++
-                if (homeBackgroundStyle != HomeBackgroundStyle.PARTICLES) {
-                    showPreviewOverlay = true
-                }
-            }
-        }
-    }
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
@@ -251,7 +206,6 @@ fun ScaffoldShell(
         val (transitionBlur) = rememberPreference(TransitionBlurKey, true)
         val (swipeToSongEnabled) = rememberPreference(SwipeToSongKey, false)
         val (cropThumbnailToSquare) = rememberPreference(CropThumbnailToSquareKey, false)
-        val (pixelMascotOverlayEnabled) = rememberPreference(PixelMascotOverlayEnabledKey, defaultValue = true)
         val glassConfig = remember(disableBlur, appState.blurRadius, disableAnimations) {
             GlassConfig(
                 disableBlur = disableBlur,
@@ -314,15 +268,11 @@ fun ScaffoldShell(
             if (sharedParticleEngine != null) {
                 SplashOverlay(
                     isDark = useDarkTheme,
-                    onBurstStart = onBurstStart,
-                    onPrewarmStart = onPrewarmStart,
-                    onDismiss = onSplashDismiss,
                     persistAsBackground = true,
                     externalEngine = sharedParticleEngine,
-                    playIntro = shouldPlayParticlesIntro,
+                    playIntro = false,
                     isBackgroundVisible = isBgVisible,
                     backgroundBrightness = homeBackgroundBrightness,
-                    replayTrigger = previewReplayTrigger,
                 )
             } else {
                 ScreenBackground(
@@ -420,15 +370,6 @@ fun ScaffoldShell(
                             modifier = Modifier.fillMaxSize(),
                         )
 
-                        MascotOverlayScope(
-                            playerViewModel = playerViewModel,
-                            playerConnection = playerConnection,
-                            pixelMascotOverlayEnabled = pixelMascotOverlayEnabled,
-                            appState = appState,
-                            snackbarHostState = snackbarHostState,
-                            modifier = Modifier.fillMaxSize(),
-                        )
-
                         CompositionLocalProvider(LocalGlassState provides scaffoldGlassState.effectiveGlassState) {
                             MusicPlayPopupSheetHost(state = popupSheetHost, modifier = Modifier.fillMaxSize())
                         }
@@ -458,20 +399,14 @@ fun ScaffoldShell(
                     }
                 }
             }
-            if (sharedParticleEngine == null && splashEnabled && (!splashDone || showPreviewOverlay)) {
-                key(previewReplayTrigger) {
-                    SplashOverlay(
-                        isDark = useDarkTheme,
-                        onBurstStart = onBurstStart,
-                        onPrewarmStart = onPrewarmStart,
-                        onDismiss = {
-                            showPreviewOverlay = false
-                            if (!splashDone) onSplashDismiss()
-                        },
-                        persistAsBackground = false,
-                        includeFloaters = false,
-                    )
-                }
+            if (splashEnabled && !splashDone) {
+                LottieSplashOverlay(
+                    isDark = useDarkTheme,
+                    pureBlack = pureBlack,
+                    onPrewarmStart = onPrewarmStart,
+                    onBurstStart = onBurstStart,
+                    onDismiss = onSplashDismiss,
+                )
             }
         }
     }
@@ -560,51 +495,4 @@ private fun PlayerOverlayScope(
             )
         }
     }
-}
-
-@Composable
-private fun MascotOverlayScope(
-    playerViewModel: PlayerViewModel,
-    playerConnection: PlayerConnection?,
-    pixelMascotOverlayEnabled: Boolean,
-    appState: ScaffoldAppState,
-    snackbarHostState: SnackbarHostState,
-    modifier: Modifier = Modifier,
-) {
-    val playerUiState by playerViewModel.uiState.collectAsStateWithLifecycle()
-    val pixelMascotHiddenToast = stringResource(R.string.pixel_mascot_hidden_toast)
-    val pixelMascotRestoreAction = stringResource(R.string.pixel_mascot_restore_action)
-    val emptyErrorFlow = remember { MutableStateFlow<PlaybackException?>(null) }
-    val idlePlaybackStateFlow = remember { MutableStateFlow(Player.STATE_IDLE) }
-    val falsePlayingFlow = remember { MutableStateFlow(false) }
-    val playerError by (playerConnection?.error ?: emptyErrorFlow).collectAsStateWithLifecycle()
-    val playerPlaybackState by (playerConnection?.playbackState ?: idlePlaybackStateFlow).collectAsStateWithLifecycle()
-    val playerIsPlaying by (playerConnection?.isPlaying ?: falsePlayingFlow).collectAsStateWithLifecycle()
-    val isMascotActuallyPlaying =
-        playerError == null &&
-            playerIsPlaying &&
-            playerPlaybackState != Player.STATE_IDLE &&
-            playerPlaybackState != Player.STATE_ENDED
-    MusicPlayGlobalMascotOverlay(
-        isPlaying = isMascotActuallyPlaying,
-        isMixing = playerUiState.isMixing,
-        isFullscreenVideo = YouTubeVideoModeState.isFullscreen,
-        overlayEnabled = pixelMascotOverlayEnabled,
-        isLiked = playerUiState.isLiked,
-        currentTrackId = playerUiState.trackUrl.ifEmpty { null },
-        bottomClearanceDp = if (appState.shouldShowNavigationBar) appState.navVisibleHeight + 80.dp else 96.dp,
-        onDismissedForFiveMinutes = {
-            appState.coroutineScope.launch {
-                val result = snackbarHostState.showSnackbar(
-                    message = pixelMascotHiddenToast,
-                    actionLabel = pixelMascotRestoreAction,
-                    duration = SnackbarDuration.Short,
-                )
-                if (result == SnackbarResult.ActionPerformed) {
-                    MusicPlayMascotDismissStore.restoreNow()
-                }
-            }
-        },
-        modifier = modifier,
-    )
 }

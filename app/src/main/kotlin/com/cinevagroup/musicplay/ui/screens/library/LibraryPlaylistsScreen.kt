@@ -289,6 +289,7 @@ fun LibraryPlaylistsScreen(
                                     iconRes = R.drawable.queue_music,
                                     titleRes = R.string.no_playlists_yet,
                                     subtitleRes = R.string.library_playlists_subtitle,
+                                    lottieRawRes = R.raw.lottie_library_empty,
                                     modifier = Modifier.padding(vertical = 24.dp),
                                 )
                             }
@@ -385,6 +386,7 @@ fun LibraryPlaylistsScreen(
                                     iconRes = R.drawable.queue_music,
                                     titleRes = R.string.no_playlists_yet,
                                     subtitleRes = R.string.library_playlists_subtitle,
+                                    lottieRawRes = R.raw.lottie_library_empty,
                                     modifier = Modifier.padding(vertical = 24.dp),
                                 )
                             }

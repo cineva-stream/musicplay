@@ -194,6 +194,7 @@ internal fun rememberCoverMorphState(
     screenWidthPx: Float,
     screenHeightPx: Float,
     statusBarTopPx: Float,
+    isMiniCircle: Boolean = false,
 ): CoverMorphState {
     val density = LocalDensity.current
     val tokens = LocalMusicPlayDesignTokens.current
@@ -203,11 +204,12 @@ internal fun rememberCoverMorphState(
         collapsedHorizontalInsetPx,
         statusBarTopPx,
         density,
+        isMiniCircle,
     ) {
         val safeW = screenWidthPx.coerceAtLeast(1f)
-        val miniSizePx = with(density) { 40.dp.toPx() }
-        val miniLeftPx = collapsedHorizontalInsetPx + with(density) { 16.dp.toPx() }
-        val miniTopInsetPx = with(density) { 12.dp.toPx() }
+        val miniSizePx = with(density) { (if (isMiniCircle) 44.dp else 40.dp).toPx() }
+        val miniLeftPx = collapsedHorizontalInsetPx + with(density) { (if (isMiniCircle) 6.dp else 16.dp).toPx() }
+        val miniTopInsetPx = with(density) { (if (isMiniCircle) 6.dp else 8.dp).toPx() }
         val cardHorizontalPaddingPx = with(density) { 22.dp.toPx() }
         val cardWidthPx = (safeW - cardHorizontalPaddingPx * 2f).coerceAtLeast(1f)
         val cardDefaultTopPx = statusBarTopPx + with(density) { 72.dp.toPx() }

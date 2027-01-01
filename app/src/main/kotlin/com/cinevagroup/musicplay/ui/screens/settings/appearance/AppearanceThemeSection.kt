@@ -21,7 +21,6 @@ import com.cinevagroup.musicplay.constants.AppFontPreference
 import com.cinevagroup.musicplay.constants.HomeBackgroundStyle
 import com.cinevagroup.musicplay.constants.PlayerBackgroundStyle
 import com.cinevagroup.musicplay.constants.PlayerDesignStyle
-import com.cinevagroup.musicplay.constants.SplashShapePreference
 import com.cinevagroup.musicplay.constants.ThumbnailCornerRadius
 import com.cinevagroup.musicplay.ui.component.EnumListPreference
 import com.cinevagroup.musicplay.ui.component.PreferenceEntry
@@ -47,18 +46,12 @@ fun AppearanceThemeSection(
         useDarkTheme = state.useDarkTheme,
         pureBlack = state.pureBlack,
         onPureBlackChange = actions.onPureBlackChange,
-        splashOverlayEnabled = state.splashOverlayEnabled,
-        onSplashOverlayEnabledChange = actions.onSplashOverlayEnabledChange,
-        splashShapePreference = state.splashShapePreference,
-        onSplashShapePreferenceChange = actions.onSplashShapePreferenceChange,
         onNavigateCanvas = actions.onNavigateCanvas,
         fontPreference = state.fontPreference,
         onFontPreferenceChange = actions.onFontPreferenceChange,
         customFontUri = state.customFontUri,
         customFontName = state.customFontName,
         onPickCustomFont = actions.onPickCustomFont,
-        dotMatrixAccents = state.dotMatrixAccents,
-        onDotMatrixAccentsChange = actions.onDotMatrixAccentsChange,
         thumbnailCornerRadius = state.thumbnailCornerRadius,
         playerBackgroundStyle = state.playerBackgroundStyle,
         playerDesignStyle = state.playerDesignStyle,
@@ -82,18 +75,12 @@ fun AppearanceThemeSection(
     useDarkTheme: Boolean,
     pureBlack: Boolean,
     onPureBlackChange: (Boolean) -> Unit,
-    splashOverlayEnabled: Boolean,
-    onSplashOverlayEnabledChange: (Boolean) -> Unit,
-    splashShapePreference: SplashShapePreference,
-    onSplashShapePreferenceChange: (SplashShapePreference) -> Unit,
     onNavigateCanvas: () -> Unit,
     fontPreference: AppFontPreference,
     onFontPreferenceChange: (AppFontPreference) -> Unit,
     customFontUri: String,
     customFontName: String,
     onPickCustomFont: () -> Unit,
-    dotMatrixAccents: Boolean,
-    onDotMatrixAccentsChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     thumbnailCornerRadius: Float = ThumbnailCornerRadius.value,
     playerBackgroundStyle: PlayerBackgroundStyle = PlayerBackgroundStyle.DEFAULT,
@@ -161,33 +148,6 @@ fun AppearanceThemeSection(
         }
 
         item {
-            SwitchPreference(
-                title = { Text(stringResource(R.string.splash_overlay_enabled)) },
-                icon = { Icon(painterResource(R.drawable.auto_awesome), null, modifier = Modifier.size(24.dp)) },
-                checked = splashOverlayEnabled,
-                onCheckedChange = onSplashOverlayEnabledChange,
-            )
-        }
-
-        item(visible = splashOverlayEnabled) {
-            EnumListPreference(
-                title = { Text(stringResource(R.string.splash_shape_preference)) },
-                description = stringResource(R.string.splash_shape_preference_desc),
-                icon = { Icon(painterResource(R.drawable.bolt), null, modifier = Modifier.size(24.dp)) },
-                selectedValue = splashShapePreference,
-                onValueSelected = onSplashShapePreferenceChange,
-                valueText = {
-                    when (it) {
-                        SplashShapePreference.LOGO -> stringResource(R.string.splash_shape_logo)
-                        SplashShapePreference.BOLT -> stringResource(R.string.splash_shape_bolt)
-                        SplashShapePreference.RING -> stringResource(R.string.splash_shape_ring)
-                        SplashShapePreference.RANDOM -> stringResource(R.string.splash_shape_random)
-                    }
-                },
-            )
-        }
-
-        item {
             PreferenceEntry(
                 title = { Text(stringResource(R.string.archivetune_canvas)) },
                 description = stringResource(R.string.canvas_settings_subtitle),
@@ -231,14 +191,6 @@ fun AppearanceThemeSection(
             )
         }
 
-        item {
-            SwitchPreference(
-                title = { Text(stringResource(R.string.dot_matrix_accents)) },
-                icon = { Icon(painterResource(R.drawable.text_fields), null, modifier = Modifier.size(24.dp)) },
-                checked = dotMatrixAccents,
-                onCheckedChange = onDotMatrixAccentsChange,
-            )
-        }
         }
     }
 }

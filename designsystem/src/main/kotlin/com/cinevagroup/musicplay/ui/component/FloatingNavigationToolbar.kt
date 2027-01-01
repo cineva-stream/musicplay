@@ -4,6 +4,7 @@
 
 package com.cinevagroup.musicplay.ui.component
 
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -19,6 +20,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.res.painterResource
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -31,7 +33,9 @@ import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import com.cinevagroup.musicplay.constants.NavigationBarCornerRadius
@@ -88,6 +92,8 @@ fun FloatingNavigationToolbar(
     musicRecognitionContentDescription: String = "",
     onMusicTogetherClick: (() -> Unit)? = null,
     isCollapsedCircle: Boolean = false,
+    expandProgressProvider: (() -> Float)? = null,
+    expandedContentWidth: Dp? = null,
     onExpandClick: () -> Unit = {},
     isSelected: (Screens) -> Boolean,
     onItemClick: (Screens, Boolean) -> Unit,
@@ -104,7 +110,24 @@ fun FloatingNavigationToolbar(
     }
     val chromeOutlineAlpha = (tokens.surfaceBorderAlpha / 0.22f).coerceIn(0f, 1f)
     val pixelOuterRadiusDp = tokens.cornerRadiusDp.coerceAtMost(18f)
-    val effectiveCapsuleShape = if (tokens.pixelCornersEnabled) {
+    val effectiveExpandProgress = remember(expandProgressProvider, isCollapsedCircle) {
+        expandProgressProvider ?: { if (isCollapsedCircle) 0f else 1f }
+    }
+    val isExpandedMounted by remember(effectiveExpandProgress) {
+        derivedStateOf { effectiveExpandProgress() > 0.01f }
+    }
+    val isCollapsedMounted by remember(effectiveExpandProgress) {
+        derivedStateOf { effectiveExpandProgress() < 0.99f }
+    }
+    val isExpandedInteractive by remember(effectiveExpandProgress) {
+        derivedStateOf { effectiveExpandProgress() >= 0.5f }
+    }
+    val isEffectivelyCircle by remember(effectiveExpandProgress, isCollapsedCircle) {
+        derivedStateOf { isCollapsedCircle || effectiveExpandProgress() <= 0.02f }
+    }
+    val effectiveCapsuleShape = if (isEffectivelyCircle) {
+        androidx.compose.foundation.shape.CircleShape
+    } else if (tokens.pixelCornersEnabled) {
         rememberMusicPlayCardShape(tokens = tokens, radiusOverrideDp = pixelOuterRadiusDp)
     } else {
         capsuleShape
@@ -161,8 +184,7 @@ fun FloatingNavigationToolbar(
                 scaleY = scale
                 alpha = animatedVisibilityFactor
             }
-            .fillMaxWidth()
-            .height(NavigationBarHeight)
+            .then(if (isCollapsedCircle) Modifier.size(NavigationBarHeight) else Modifier.fillMaxWidth().height(NavigationBarHeight))
             .then(
                 if (tokens.hardShadowEnabled) {
                     Modifier.musicPlayHardShadow(shape = effectiveCapsuleShape, enabled = true)
@@ -190,7 +212,7 @@ fun FloatingNavigationToolbar(
                     )
                 } else {
                     Modifier
-                        .clip(capsuleShape)
+                        .clip(effectiveCapsuleShape)
                         .then(
                             if (isGlassActive) {
                                 Modifier
@@ -201,9 +223,9 @@ fun FloatingNavigationToolbar(
                         .then(
                             if (showBorder && tokens.borderWidthDp > 0f && tokens.surfaceBorderAlpha > 0f) {
                                 Modifier.drawWithCache {
-                                    val cornerRadiusPx = when (val outline = capsuleShape.createOutline(size, layoutDirection, this)) {
+                                    val cornerRadiusPx = when (val outline = effectiveCapsuleShape.createOutline(size, layoutDirection, this)) {
                                         is Outline.Rounded -> outline.roundRect.topLeftCornerRadius.x
-                                        else -> NavigationBarCornerRadius.toPx()
+                                        else -> if (isCollapsedCircle) size.minDimension / 2f else NavigationBarCornerRadius.toPx()
                                     }
                                     onDrawWithContent {
                                         drawContent()
@@ -233,29 +255,30 @@ fun FloatingNavigationToolbar(
                 modifier = Modifier.matchParentSize(),
             )
         }
-        if (isCollapsedCircle) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .clickable(onClick = {
-                        haptics.click()
-                        onExpandClick()
-                    }),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    painter = painterResource(com.cinevagroup.musicplay.designsystem.R.drawable.ic_arrow_right),
-                    contentDescription = "Expand Navigation",
-                    tint = accentColor,
-                    modifier = Modifier
-                        .size(24.dp)
-                        .graphicsLayer { rotationZ = 180f },
-                )
+        if (isExpandedMounted) {
+            val contentLayoutModifier = if (expandedContentWidth != null) {
+                Modifier.layout { measurable, constraints ->
+                    val targetWidthPx = expandedContentWidth.roundToPx().coerceAtLeast(constraints.maxWidth)
+                    val placeable = measurable.measure(
+                        constraints.copy(minWidth = targetWidthPx, maxWidth = targetWidthPx),
+                    )
+                    layout(constraints.maxWidth, placeable.height) {
+                        // Anchor icons to the right edge so the capsule sweeps smoothly open to the left.
+                        placeable.placeRelative(constraints.maxWidth - targetWidthPx, 0)
+                    }
+                }
+            } else {
+                Modifier.fillMaxSize()
             }
-        } else {
             Box(
-                modifier = Modifier
-                    .fillMaxSize()
+                modifier = contentLayoutModifier
+                    .height(NavigationBarHeight)
+                    .graphicsLayer {
+                        val p = effectiveExpandProgress().coerceIn(0f, 1f)
+                        val reveal = FastOutSlowInEasing.transform(((p - 0.10f) / 0.78f).coerceIn(0f, 1f))
+                        alpha = reveal
+                        translationX = (1f - reveal) * 14.dp.toPx()
+                    }
                     .padding(horizontal = NavigationBarInnerPaddingHorizontal),
                 contentAlignment = Alignment.CenterStart,
             ) {
@@ -267,7 +290,13 @@ fun FloatingNavigationToolbar(
                 Row(
                     modifier = Modifier
                         .fillMaxSize()
-                        .navigationTabDragGestures(gestureState),
+                        .then(
+                            if (isExpandedInteractive) {
+                                Modifier.navigationTabDragGestures(gestureState)
+                            } else {
+                                Modifier
+                            },
+                        ),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     items.forEach { screen ->
@@ -279,13 +308,14 @@ fun FloatingNavigationToolbar(
                             drawSelector = false,
                             isDragging = gestureState.isDragging,
                             onClick = {
+                                if (!isExpandedInteractive) return@NavigationTabItem
                                 if (!selected) {
                                     haptics.segmentTick()
                                 }
                                 gestureState.selectorState.onTabTap(screen, selected)
                             },
-                            onDoubleClick = remember(screen, onSearchItemDoubleClick) {
-                                if (screen == Screens.Search) onSearchItemDoubleClick else null
+                            onDoubleClick = remember(screen, onSearchItemDoubleClick, isExpandedInteractive) {
+                                if (screen == Screens.Search && isExpandedInteractive) onSearchItemDoubleClick else null
                             },
                         )
                     }
@@ -311,6 +341,40 @@ fun FloatingNavigationToolbar(
                         }
                     }
                 }
+            }
+        }
+        if (isCollapsedMounted) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .graphicsLayer {
+                        val p = effectiveExpandProgress().coerceIn(0f, 1f)
+                        val collapseAlpha = (1f - (p / 0.36f)).coerceIn(0f, 1f)
+                        alpha = collapseAlpha
+                        val s = lerp(1f, 0.72f, 1f - collapseAlpha)
+                        scaleX = s
+                        scaleY = s
+                    }
+                    .then(
+                        if (!isExpandedInteractive) {
+                            Modifier.clickable(onClick = {
+                                haptics.click()
+                                onExpandClick()
+                            })
+                        } else {
+                            Modifier
+                        },
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    painter = painterResource(com.cinevagroup.musicplay.designsystem.R.drawable.ic_arrow_right),
+                    contentDescription = "Expand Navigation",
+                    tint = accentColor,
+                    modifier = Modifier
+                        .size(24.dp)
+                        .graphicsLayer { rotationZ = 180f },
+                )
             }
         }
     }

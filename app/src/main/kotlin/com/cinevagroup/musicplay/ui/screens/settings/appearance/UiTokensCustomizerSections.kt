@@ -27,7 +27,6 @@ import com.cinevagroup.musicplay.constants.AppFontPreference
 import com.cinevagroup.musicplay.constants.CustomFontNameKey
 import com.cinevagroup.musicplay.constants.CustomFontUriKey
 import com.cinevagroup.musicplay.constants.CustomThemeColorKey
-import com.cinevagroup.musicplay.constants.DotMatrixAccentsKey
 import com.cinevagroup.musicplay.constants.DynamicThemeKey
 import com.cinevagroup.musicplay.constants.FontPreferenceKey
 import com.cinevagroup.musicplay.constants.SliderStyle
@@ -60,7 +59,6 @@ internal fun applyMusicPlayDesignPreset(
     val updated = preset.tokens.sanitized()
     PreferenceStore.launchEdit(context.dataStore) {
         this[UiDesignTokensKey] = MusicPlayDesignTokensCodec.encode(updated)
-        this[DotMatrixAccentsKey] = updated.dotMatrixAccentsEnabled
         if (updated.customAccentHex != null) {
             this[DynamicThemeKey] = false
             this[CustomThemeColorKey] = "#${updated.customAccentHex}"
@@ -158,11 +156,6 @@ internal fun CustomizerStyleSection(
     draftTokens: MusicPlayDesignTokens,
     onDraftChange: (MusicPlayDesignTokens) -> Unit,
     onPersistTokens: (MusicPlayDesignTokens) -> Unit,
-    onDotMatrixAccentsChange: (Boolean) -> Unit,
-    pixelMascotOverlayEnabled: Boolean,
-    onPixelMascotOverlayEnabledChange: (Boolean) -> Unit,
-    isMascotDismissed: Boolean,
-    onRestoreMascotNow: () -> Unit,
 ) {
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -186,40 +179,6 @@ internal fun CustomizerStyleSection(
                         onPersistTokens(updated)
                     },
                 )
-            }
-            item {
-                SwitchPreference(
-                    title = { Text(stringResource(R.string.dot_matrix_accents)) },
-                    description = stringResource(R.string.dot_matrix_accents_desc),
-                    checked = draftTokens.dotMatrixAccentsEnabled,
-                    onCheckedChange = { enabled ->
-                        val updated = draftTokens.copy(dotMatrixAccentsEnabled = enabled).sanitized()
-                        onDraftChange(updated)
-                        onDotMatrixAccentsChange(enabled)
-                    },
-                )
-            }
-            item {
-                SwitchPreference(
-                    title = { Text(stringResource(R.string.pixel_mascot_overlay_title)) },
-                    description = stringResource(R.string.pixel_mascot_overlay_subtitle),
-                    checked = pixelMascotOverlayEnabled,
-                    onCheckedChange = onPixelMascotOverlayEnabledChange,
-                )
-            }
-        }
-        if (isMascotDismissed) {
-            MusicPlayButton(
-                onClick = onRestoreMascotNow,
-                variant = MusicPlayButtonVariant.Secondary,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.auto_awesome),
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp),
-                )
-                Text(stringResource(R.string.pixel_mascot_restore_now))
             }
         }
     }

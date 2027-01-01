@@ -9,11 +9,13 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -27,6 +29,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.drawWithContent
@@ -38,20 +41,22 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntSize
-import kotlin.random.Random
+import androidx.compose.ui.unit.dp
+import com.airbnb.lottie.compose.LottieAnimation
+import com.airbnb.lottie.compose.LottieCompositionResult
+import com.airbnb.lottie.compose.LottieCompositionSpec
+import com.airbnb.lottie.compose.animateLottieCompositionAsState
+import com.airbnb.lottie.compose.rememberLottieComposition
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import com.cinevagroup.musicplay.LocalAnimationsDisabled
-import com.cinevagroup.musicplay.constants.SplashOverlayEnabledKey
+import com.cinevagroup.musicplay.R
 import com.cinevagroup.musicplay.constants.SplashParticleTierCeilingKey
 import com.cinevagroup.musicplay.constants.SplashParticleTierKey
-import com.cinevagroup.musicplay.constants.SplashShapePreference
-import com.cinevagroup.musicplay.constants.SplashShapePreferenceKey
 import com.cinevagroup.musicplay.utils.isInternetAvailable
 import com.cinevagroup.musicplay.utils.rememberEnumPreference
-import com.cinevagroup.musicplay.utils.rememberPreference
 
 const val SplashRevealDurationMs: Int = 450
 const val SplashRevealRiseDp: Float = 24f
@@ -192,8 +197,7 @@ fun SplashOverlay(
     backgroundBrightness: Float = 1f,
     replayTrigger: Int = 0,
 ) {
-    val splashOverlayEnabled by rememberPreference(SplashOverlayEnabledKey, defaultValue = true)
-    if (!splashOverlayEnabled && !persistAsBackground) return
+    if (!persistAsBackground && !playIntro) return
 
     val colorScheme = MaterialTheme.colorScheme
     val resolvedCoreColor = remember(isDark, contentColor, colorScheme) {
@@ -239,25 +243,8 @@ fun SplashOverlay(
 
     val context = LocalContext.current
     val isOffline = remember { !isInternetAvailable(context) }
-    val splashShapePreference by rememberEnumPreference(
-        SplashShapePreferenceKey,
-        defaultValue = SplashShapePreference.LOGO,
-    )
-    val initialShape = remember(shapeOverride, isOffline, splashShapePreference) {
-        shapeOverride ?: if (isOffline) {
-            ParticleShape.CROSS
-        } else {
-            when (splashShapePreference) {
-                SplashShapePreference.LOGO -> ParticleShape.LOGO
-                SplashShapePreference.BOLT -> ParticleShape.BOLT
-                SplashShapePreference.RING -> ParticleShape.RING
-                SplashShapePreference.RANDOM -> when (Random.nextInt(3)) {
-                    0 -> ParticleShape.LOGO
-                    1 -> ParticleShape.BOLT
-                    else -> ParticleShape.RING
-                }
-            }
-        }
+    val initialShape = remember(shapeOverride, isOffline) {
+        shapeOverride ?: if (isOffline) ParticleShape.CROSS else ParticleShape.LOGO
     }
 
     val isCrossShape = initialShape == ParticleShape.CROSS
@@ -338,6 +325,9 @@ fun SplashOverlay(
             startedIntro = true
             if (!playIntro) {
                 introCompleted = true
+                if (engine.globalOpacity <= 0f) {
+                    engine.globalOpacity = ParticleEngine.IDLE_OPACITY
+                }
             } else {
                 repeat(2) { withFrameNanos { } }
                 val onBurst = {
@@ -429,6 +419,135 @@ fun SplashOverlay(
             modifier = modifier.fillMaxSize(),
         ) {
             canvasContent()
+        }
+    }
+}
+
+private const val LottieSplashFadeOutMs: Int = 260
+private const val LottieSplashRevealProgress: Float = 0.78f
+private const val LottieSplashSafetyTimeoutMs: Long = 4500L
+private val LottieSplashLightModeBackdrop = Color(0xFF0A0A0F)
+
+@Composable
+fun LottieSplashOverlay(
+    isDark: Boolean,
+    pureBlack: Boolean,
+    onPrewarmStart: () -> Unit,
+    onBurstStart: () -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    val animationsDisabled = LocalAnimationsDisabled.current
+    val currentOnPrewarmStart by rememberUpdatedState(onPrewarmStart)
+    val currentOnBurstStart by rememberUpdatedState(onBurstStart)
+    val currentOnDismiss by rememberUpdatedState(onDismiss)
+
+    val compositionResult: LottieCompositionResult = rememberLottieComposition(
+        LottieCompositionSpec.RawRes(R.raw.lottie_splash),
+    )
+    val composition = compositionResult.value
+
+    var isVisible by remember { mutableStateOf(true) }
+    var prewarmTriggered by remember { mutableStateOf(false) }
+    var revealTriggered by remember { mutableStateOf(false) }
+    var finishedTriggered by remember { mutableStateOf(false) }
+
+    val progress by animateLottieCompositionAsState(
+        composition = composition,
+        iterations = 1,
+        isPlaying = isVisible && composition != null && !animationsDisabled,
+        restartOnPlay = false,
+    )
+
+    fun triggerFinish() {
+        if (finishedTriggered) return
+        finishedTriggered = true
+        if (!prewarmTriggered) {
+            prewarmTriggered = true
+            currentOnPrewarmStart()
+        }
+        if (!revealTriggered) {
+            revealTriggered = true
+            currentOnBurstStart()
+        }
+        isVisible = false
+    }
+
+    LaunchedEffect(animationsDisabled) {
+        val animScale = try {
+            Settings.Global.getFloat(
+                context.contentResolver,
+                Settings.Global.ANIMATOR_DURATION_SCALE,
+                1f,
+            )
+        } catch (_: Exception) {
+            1f
+        }
+        if (animationsDisabled || animScale <= 0f) {
+            triggerFinish()
+        }
+    }
+
+    LaunchedEffect(compositionResult.isFailure) {
+        if (compositionResult.isFailure) {
+            triggerFinish()
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        delay(LottieSplashSafetyTimeoutMs)
+        triggerFinish()
+    }
+
+    LaunchedEffect(composition) {
+        if (composition != null && !prewarmTriggered) {
+            prewarmTriggered = true
+            currentOnPrewarmStart()
+        }
+    }
+
+    LaunchedEffect(progress, composition) {
+        if (composition == null) return@LaunchedEffect
+        if (progress >= LottieSplashRevealProgress && !revealTriggered) {
+            revealTriggered = true
+            currentOnBurstStart()
+        }
+        if (progress >= 0.999f) {
+            triggerFinish()
+        }
+    }
+
+    LaunchedEffect(isVisible) {
+        if (!isVisible) {
+            delay(LottieSplashFadeOutMs.toLong())
+            currentOnDismiss()
+        }
+    }
+
+    val backdropColor = when {
+        pureBlack -> Color.Black
+        isDark -> MaterialTheme.colorScheme.surface
+        else -> LottieSplashLightModeBackdrop
+    }
+
+    AnimatedVisibility(
+        visible = isVisible,
+        enter = EnterTransition.None,
+        exit = fadeOut(animationSpec = tween(durationMillis = LottieSplashFadeOutMs)),
+        modifier = modifier.fillMaxSize(),
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(backdropColor),
+            contentAlignment = Alignment.Center,
+        ) {
+            LottieAnimation(
+                composition = composition,
+                progress = { progress },
+                modifier = Modifier.size(260.dp),
+            )
         }
     }
 }

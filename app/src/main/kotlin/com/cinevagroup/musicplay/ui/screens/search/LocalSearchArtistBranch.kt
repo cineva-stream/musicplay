@@ -206,6 +206,7 @@ internal fun LazyListScope.localSearchEmptyItem() {
         MusicPlayEmptyState(
             title = stringResource(R.string.no_results_found),
             mood = MusicPlayMood.Search,
+            lottieRawRes = R.raw.lottie_search_empty,
         )
     }
 }

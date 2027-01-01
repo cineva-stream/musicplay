@@ -207,6 +207,7 @@ fun OnlineSearchScreen(
                     MusicPlayEmptyState(
                         title = stringResource(R.string.search_yt_music),
                         mood = MusicPlayMood.Search,
+                        lottieRawRes = R.raw.lottie_yt_music_search,
                         modifier = Modifier.fillParentMaxSize(),
                     )
                 }

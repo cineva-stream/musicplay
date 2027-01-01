@@ -218,8 +218,6 @@
     <string name="enable_dynamic_theme">Включить динамическую тему</string>
     <string name="random_theme_on_startup">Случайная тема при запуске</string>
     <string name="random_theme_on_startup_desc">Применять случайную цветовую схему при каждом запуске приложения</string>
-    <string name="dot_matrix_accents">Акценты Dot-Matrix</string>
-    <string name="dot_matrix_accents_desc">Моноширинные заголовки и счётчики</string>
     <string name="color_palette">Цветовая схема</string>
     <string name="customize_theme_colors">Цвета темы</string>
     <string name="ui_customizer">Кастомайзер интерфейса</string>
@@ -254,11 +252,6 @@
     <string name="ui_customizer_border_alpha">Прозрачность рамки</string>
     <string name="ui_customizer_bg_effect_alpha">Интенсивность фонового эффекта</string>
     <string name="ui_customizer_pixel_corners">Пиксельные углы</string>
-    <string name="pixel_mascot_overlay_title">Пиксельный маскот поверх экрана</string>
-    <string name="pixel_mascot_overlay_subtitle">Компаньон во время воспроизведения</string>
-    <string name="pixel_mascot_restore_now">Вернуть маскота сейчас</string>
-    <string name="pixel_mascot_hidden_toast">Маскот вернётся через 5 мин (´･ω･`)</string>
-    <string name="pixel_mascot_restore_action">Вернуть</string>
     <string name="ui_customizer_pixel_step">Шаг пикселя</string>
     <string name="ui_customizer_hard_shadow">Жёсткая тень</string>
     <string name="ui_customizer_section_io">Импорт / экспорт пресета</string>
@@ -786,14 +779,6 @@
     <string name="animation_level_full">Полный</string>
     <string name="animation_level_reduced">Уменьшенный</string>
     <string name="animation_level_off">Выключены</string>
-    <string name="splash_overlay_enabled">Анимация заставки</string>
-    <string name="splash_overlay_enabled_desc">Показывать анимированный сплэш при запуске приложения</string>
-    <string name="splash_shape_preference">Форма созвездия</string>
-    <string name="splash_shape_preference_desc">Форма сплэша</string>
-    <string name="splash_shape_logo">Логотип</string>
-    <string name="splash_shape_bolt">Молния</string>
-    <string name="splash_shape_ring">Круг</string>
-    <string name="splash_shape_random">Чередовать</string>
     <string name="blur_intensity">Сила размытия</string>
     <string name="blur_intensity_value">%1$d dp</string>
     <string name="playback_confirmation_required">Необходимо подтверждение воспроизведения</string>

@@ -45,6 +45,7 @@ dependencies {
     implementation(libs.graphics.shapes)
 
     implementation(libs.palette)
+    implementation(libs.lottie.compose)
     implementation(libs.google.material)
     implementation(libs.shimmer)
     implementation(libs.kotlinx.serialization.json)

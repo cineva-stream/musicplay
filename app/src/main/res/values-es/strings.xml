@@ -896,13 +896,6 @@
     <string name="library_top_mixes_no_recent_history">Escucha más canciones y recarga para crear mezclas con IA basadas en tu actividad reciente.</string>
     <string name="library_top_mixes_no_valid_mixes">La IA no ha encontrado ninguna mezcla reproducible a partir de tu historial reciente.</string>
     <string name="library_top_mixes_failed">Error al crear las mezclas destacadas</string>
-    <string name="splash_overlay_enabled">Animación de inicio</string>
-    <string name="splash_overlay_enabled_desc">Mostrar una animación de inicio al abrir la aplicación</string>
-    <string name="splash_shape_preference">Animación de constelación en el inicio</string>
-    <string name="splash_shape_preference_desc">Selecciona la forma de la constelación de inicio</string>
-    <string name="splash_shape_logo">Logotipo</string>
-    <string name="splash_shape_bolt">Rayo</string>
-    <string name="splash_shape_random">Aleatoria</string>
     <string name="home_background">Fondo de inicio</string>
     <string name="random_home_background_on_startup">Fondo de inicio aleatorio</string>
     <string name="random_home_background_on_startup_desc">Elegir un fondo de inicio diferente cada vez que se inicia la aplicación</string>

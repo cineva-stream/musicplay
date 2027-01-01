@@ -1117,8 +1117,6 @@
     <string name="qobuz_user_auth_token">Qobuz User Auth Token</string>
     <string name="memory_cache_toggle">Memoria cache</string>
     <string name="select_flac_download_folder">Seleziona cartella per i download FLAC</string>
-    <string name="splash_overlay_enabled">Animazione logo all\'avvio</string>
-    <string name="splash_overlay_enabled_desc">Mostra logo animato all\'avvio dell\'app</string>
     <string name="check_again">Verifica di nuovo</string>
     <string name="download_apk">Scarica APK</string>
     <string name="all_releases_github">Tutte le versioni su GitHub</string>
@@ -1218,11 +1216,6 @@
     <string name="automix_duration_4s">4s</string>
     <string name="automix_duration_8s">8s</string>
     <string name="automix_duration_12s">12s</string>
-    <string name="splash_shape_preference">Forma dell\'animazione</string>
-    <string name="splash_shape_preference_desc">Seleziona la forma del logo da mostrare all\'avvio</string>
-    <string name="splash_shape_logo">Nota musicale</string>
-    <string name="splash_shape_bolt">Fulmine</string>
-    <string name="splash_shape_random">Alternate</string>
     <string name="random_home_background_on_startup">Sfondo casuale all\'avvio</string>
     <string name="random_home_background_on_startup_desc">Scegli uno sfondo diverso ad ogni avvio dell\'app</string>
     <string name="sponsor_block_group">SponsorBlock</string>
@@ -2441,8 +2434,6 @@
     <string name="playlist_target_spotify">Spotify</string>
     <string name="playlist_target_youtube">YouTube</string>
     <string name="not_logged_in_sign_in_settings">Non connesso - accedi tramite le Impostazioni</string>
-    <string name="dot_matrix_accents">Intestazioni Dot-Matrix</string>
-    <string name="dot_matrix_accents_desc">Utilizza caratteri monospazio con accenti per le intestazioni</string>
     <string name="slider_style_stardust">Polvere di stelle</string>
     <string name="spotify_login_subtitle">Accedi con il tuo account Spotify.</string>
     <string name="spotify_login_email_label">Email</string>
@@ -2603,7 +2594,6 @@
     <string name="added_to_queue_format">Aggiunto alla coda: %1$s</string>
     <string name="monochrome_captcha_title">Verifica connessione</string>
     <string name="monochrome_captcha_subtitle">Completa la verifica sottostante per continuare con la riproduzione lossless.</string>
-    <string name="splash_shape_ring">Cerchio</string>
     <string name="search_suggested_songs">Brani suggeriti</string>
     <string name="type_song">Brano</string>
     <string name="type_album">Album</string>

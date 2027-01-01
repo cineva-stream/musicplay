@@ -16,7 +16,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -28,18 +27,15 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.flowOf
 import com.cinevagroup.musicplay.R
 import com.cinevagroup.musicplay.constants.AppFontPreference
 import com.cinevagroup.musicplay.constants.CustomFontNameKey
 import com.cinevagroup.musicplay.constants.CustomFontUriKey
 import com.cinevagroup.musicplay.constants.CustomThemeColorKey
-import com.cinevagroup.musicplay.constants.DotMatrixAccentsKey
 import com.cinevagroup.musicplay.constants.DynamicThemeKey
 import com.cinevagroup.musicplay.constants.FontPreferenceKey
 import com.cinevagroup.musicplay.constants.InnerTubeCookieKey
-import com.cinevagroup.musicplay.constants.PixelMascotOverlayEnabledKey
 import com.cinevagroup.musicplay.constants.SpotifyAccountAvatarUrlKey
 import com.cinevagroup.musicplay.constants.SpotifyAccountNameKey
 import com.cinevagroup.musicplay.constants.SpotifyConnectedKey
@@ -47,7 +43,6 @@ import com.cinevagroup.musicplay.constants.UiDesignTokensKey
 import com.cinevagroup.musicplay.constants.UseSpotifyHomeKey
 import com.cinevagroup.musicplay.home.HomeViewModel
 import com.cinevagroup.musicplay.innertube.utils.hasYouTubeLoginCookie
-import com.cinevagroup.musicplay.ui.component.mascot.MusicPlayMascotDismissStore
 import com.cinevagroup.musicplay.ui.main.LocalPlayerConnection
 import com.cinevagroup.musicplay.ui.screens.settings.components.MusicPlaySettingsScaffold
 import com.cinevagroup.musicplay.ui.screens.settings.components.playerAwareBottomPadding
@@ -59,7 +54,6 @@ import com.cinevagroup.musicplay.ui.utils.backToMain
 import com.cinevagroup.musicplay.utils.PreferenceStore
 import com.cinevagroup.musicplay.utils.dataStore
 import com.cinevagroup.musicplay.utils.rememberPreference
-import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun UiTokensCustomizerScreen(navController: NavController) {
@@ -91,48 +85,23 @@ fun UiTokensCustomizerScreen(navController: NavController) {
     val artworkUrl = mediaMetadata?.thumbnailUrl
 
     val (rawTokens) = rememberPreference(UiDesignTokensKey, defaultValue = "")
-    val (dotMatrixAccents) = rememberPreference(DotMatrixAccentsKey, defaultValue = true)
-    var pixelMascotOverlayEnabled by rememberPreference(PixelMascotOverlayEnabledKey, defaultValue = true)
-    val dismissedUntilMs by MusicPlayMascotDismissStore.dismissedUntilMs.collectAsStateWithLifecycle()
-    var nowMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    LaunchedEffect(dismissedUntilMs) {
-        val current = System.currentTimeMillis()
-        nowMs = current
-        val remainingMs = dismissedUntilMs - current
-        if (remainingMs > 0L) {
-            delay(remainingMs.milliseconds)
-            nowMs = System.currentTimeMillis()
-        }
-    }
-    val isMascotDismissed = dismissedUntilMs > nowMs
 
     var draftTokens by remember {
-        mutableStateOf(
-            MusicPlayDesignTokensCodec.decodeOrDefault(rawTokens).copy(dotMatrixAccentsEnabled = dotMatrixAccents),
-        )
+        mutableStateOf(MusicPlayDesignTokensCodec.decodeOrDefault(rawTokens))
     }
     var fontError by remember { mutableStateOf<String?>(null) }
     var importJsonInput by remember { mutableStateOf("") }
     var importError by remember { mutableStateOf<String?>(null) }
     var importSuccess by remember { mutableStateOf(false) }
 
-    LaunchedEffect(rawTokens, dotMatrixAccents) {
-        draftTokens = MusicPlayDesignTokensCodec.decodeOrDefault(rawTokens).copy(dotMatrixAccentsEnabled = dotMatrixAccents)
+    LaunchedEffect(rawTokens) {
+        draftTokens = MusicPlayDesignTokensCodec.decodeOrDefault(rawTokens)
     }
 
     fun persistTokens(tokens: MusicPlayDesignTokens) {
         val sanitized = tokens.sanitized()
         PreferenceStore.launchEdit(context.dataStore) {
             this[UiDesignTokensKey] = MusicPlayDesignTokensCodec.encode(sanitized)
-        }
-    }
-
-    fun applyDotMatrixAccents(enabled: Boolean) {
-        val updated = draftTokens.copy(dotMatrixAccentsEnabled = enabled).sanitized()
-        draftTokens = updated
-        PreferenceStore.launchEdit(context.dataStore) {
-            this[UiDesignTokensKey] = MusicPlayDesignTokensCodec.encode(updated)
-            this[DotMatrixAccentsKey] = enabled
         }
     }
 
@@ -225,7 +194,6 @@ fun UiTokensCustomizerScreen(navController: NavController) {
 
             PreferenceStore.launchEdit(context.dataStore) {
                 this[UiDesignTokensKey] = MusicPlayDesignTokensCodec.encode(resolvedTokens)
-                this[DotMatrixAccentsKey] = resolvedTokens.dotMatrixAccentsEnabled
                 if (resolvedTokens.customAccentHex != null) {
                     this[DynamicThemeKey] = false
                     this[CustomThemeColorKey] = "#${resolvedTokens.customAccentHex}"
@@ -292,11 +260,6 @@ fun UiTokensCustomizerScreen(navController: NavController) {
                     draftTokens = draftTokens,
                     onDraftChange = { draftTokens = it },
                     onPersistTokens = ::persistTokens,
-                    onDotMatrixAccentsChange = ::applyDotMatrixAccents,
-                    pixelMascotOverlayEnabled = pixelMascotOverlayEnabled,
-                    onPixelMascotOverlayEnabledChange = { pixelMascotOverlayEnabled = it },
-                    isMascotDismissed = isMascotDismissed,
-                    onRestoreMascotNow = MusicPlayMascotDismissStore::restoreNow,
                 )
 
                 CustomizerAccentSection(

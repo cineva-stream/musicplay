@@ -41,6 +41,10 @@ internal fun ScopedPlayerSheet(
     blurRadius: Float,
     useRail: Boolean = false,
     dropState: MiniPlayerDropState = MiniPlayerDropState.Default,
+    isBarVisible: Boolean = true,
+    isNavExpanded: Boolean = false,
+    dockPillHeight: Dp = com.cinevagroup.musicplay.constants.FloatingToolbarHeight,
+    expandRequestCount: Int = 0,
     onExpansionFractionChanged: (Float) -> Unit,
     onSheetExpandedChanged: (Boolean) -> Unit,
 ) {
@@ -154,6 +158,10 @@ internal fun ScopedPlayerSheet(
         pureBlack = pureBlack,
         blurRadius = blurRadius,
         dropState = dropState,
+        isBarVisible = isBarVisible,
+        isNavExpanded = isNavExpanded,
+        dockPillHeight = dockPillHeight,
+        expandRequestCount = expandRequestCount,
         onExpansionFractionChanged = onExpansionFractionChanged,
         onSheetExpandedChanged = onSheetExpandedChanged,
         )

@@ -6,16 +6,6 @@
 
 package com.cinevagroup.musicplay.ui.player.player_0
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -23,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
@@ -33,7 +22,6 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.graphicsLayer
@@ -43,11 +31,8 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.StateFlow
-import com.cinevagroup.musicplay.LocalAnimationsDisabled
-import com.cinevagroup.musicplay.constants.PixelMascotOverlayEnabledKey
 import com.cinevagroup.musicplay.constants.ShowInlineLyricsKey
 import com.cinevagroup.musicplay.ui.component.LikeBurstState
-import com.cinevagroup.musicplay.ui.component.MusicPlayPixelMascotSprite
 import com.cinevagroup.musicplay.ui.player.player_0.buttons.PlayerAction
 import com.cinevagroup.musicplay.ui.player.player_0.full.FullPlayerCoverSlot
 import com.cinevagroup.musicplay.ui.player.player_0.full.FullPlayerToolbarSlot
@@ -55,7 +40,6 @@ import com.cinevagroup.musicplay.ui.player.player_0.sett.PlayerMenuScreen
 import com.cinevagroup.musicplay.ui.settings.SettingsDimensions
 import com.cinevagroup.musicplay.ui.state.PlayerUiState
 import com.cinevagroup.musicplay.ui.state.UpdateState
-import com.cinevagroup.musicplay.ui.theme.LocalMusicPlayDesignTokens
 import com.cinevagroup.musicplay.utils.rememberPreference
 
 @Composable
@@ -88,16 +72,10 @@ fun FullPlayer(
     )
 
     val localDensity = LocalDensity.current
-    val tokens = LocalMusicPlayDesignTokens.current
-    val animationsDisabled = LocalAnimationsDisabled.current
     val capsuleHeaderHeightPx = with(localDensity) { CapsuleDefaults.totalHeaderHeight().roundToPx().toFloat() }
     val (showInlineLyrics) = rememberPreference(ShowInlineLyricsKey, defaultValue = true)
-    val (pixelMascotOverlayEnabled) = rememberPreference(PixelMascotOverlayEnabledKey, defaultValue = true)
     val isInlineLyricsInteractive by remember {
         derivedStateOf { queueFractionProvider() < 0.30f }
-    }
-    val isMascotExpanded by remember {
-        derivedStateOf { queueFractionProvider() < 0.30f && lyricsFractionProvider() < 0.5f }
     }
 
     var rootCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
@@ -194,33 +172,6 @@ fun FullPlayer(
                                 translationY = motionState.controlsOffsetY.toPx() - p * 12.dp.toPx()
                             },
                     ) {
-                        if (tokens.pixelCornersEnabled && !pixelMascotOverlayEnabled) {
-                            AnimatedVisibility(
-                                visible = state.isMixing,
-                                modifier = Modifier.align(Alignment.CenterHorizontally),
-                                enter = if (animationsDisabled) {
-                                    EnterTransition.None
-                                } else {
-                                    fadeIn(tween(260)) +
-                                        scaleIn(initialScale = 0.88f, animationSpec = tween(260)) +
-                                        expandVertically(expandFrom = Alignment.Bottom, animationSpec = tween(260))
-                                },
-                                exit = if (animationsDisabled) {
-                                    ExitTransition.None
-                                } else {
-                                    fadeOut(tween(220)) +
-                                        scaleOut(targetScale = 0.88f, animationSpec = tween(220)) +
-                                        shrinkVertically(shrinkTowards = Alignment.Bottom, animationSpec = tween(220))
-                                },
-                            ) {
-                                MusicPlayPixelMascotSprite(
-                                    isAnimating = tokens.pixelCornersEnabled && state.isMixing && state.isPlaying && isVisible && isMascotExpanded,
-                                    modifier = Modifier
-                                        .padding(bottom = 4.dp)
-                                        .size(60.dp),
-                                )
-                            }
-                        }
                         PlayerInlineLyricsStrip(
                             trackId = state.trackUrl,
                             playbackProgress = playbackProgress,

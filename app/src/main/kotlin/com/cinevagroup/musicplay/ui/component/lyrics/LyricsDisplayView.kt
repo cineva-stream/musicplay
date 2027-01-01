@@ -9,8 +9,8 @@ package com.cinevagroup.musicplay.ui.component.lyrics
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -28,8 +28,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.cinevagroup.musicplay.R
 import com.cinevagroup.musicplay.db.entities.LyricsEntity.Companion.LYRICS_NOT_FOUND
-import com.cinevagroup.musicplay.ui.component.MusicPlayMascot
-import com.cinevagroup.musicplay.ui.component.MusicPlayMood
+import com.cinevagroup.musicplay.ui.component.LottieView
 import com.cinevagroup.musicplay.ui.component.shimmer.ShimmerHost
 import com.cinevagroup.musicplay.ui.component.shimmer.TextPlaceholder
 
@@ -61,23 +60,10 @@ internal fun LyricsDisplayView(
     ) {
         when {
             lyrics == LYRICS_NOT_FOUND -> {
-                Column(
-                    modifier = Modifier.fillMaxSize(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                ) {
-                    MusicPlayMascot(
-                        mood = MusicPlayMood.Thinking,
-                        modifier = Modifier.size(120.dp),
-                    )
-                    Spacer(modifier = Modifier.height(16.dp))
-                    Text(
-                        text = stringResource(R.string.lyrics_not_found),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = textColor.copy(alpha = 0.6f),
-                        textAlign = TextAlign.Center,
-                    )
-                }
+                LyricsNotFoundState(
+                    textColor = textColor,
+                    bottomOverlayPadding = bottomOverlayPadding,
+                )
             }
 
             lyrics == null || isParsing -> {
@@ -85,25 +71,17 @@ internal fun LyricsDisplayView(
             }
 
             isSynced && musicPlayDocument.lines.isEmpty() -> {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(
-                        text = stringResource(R.string.lyrics_not_found),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = textColor.copy(alpha = 0.6f),
-                        textAlign = TextAlign.Center,
-                    )
-                }
+                LyricsNotFoundState(
+                    textColor = textColor,
+                    bottomOverlayPadding = bottomOverlayPadding,
+                )
             }
 
             !isSynced && plainLyrics.items.isEmpty() -> {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(
-                        text = stringResource(R.string.lyrics_not_found),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = textColor.copy(alpha = 0.6f),
-                        textAlign = TextAlign.Center,
-                    )
-                }
+                LyricsNotFoundState(
+                    textColor = textColor,
+                    bottomOverlayPadding = bottomOverlayPadding,
+                )
             }
 
             !isSynced -> {
@@ -136,5 +114,32 @@ internal fun LyricsDisplayView(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun LyricsNotFoundState(
+    textColor: Color,
+    bottomOverlayPadding: Dp = 0.dp,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(bottom = bottomOverlayPadding),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        LottieView(
+            rawRes = R.raw.lyrics_not_found,
+            modifier = Modifier.size(160.dp),
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        Text(
+            text = stringResource(R.string.lyrics_not_found),
+            style = MaterialTheme.typography.bodyLarge,
+            color = textColor.copy(alpha = 0.6f),
+            textAlign = TextAlign.Center,
+        )
     }
 }

@@ -7,7 +7,6 @@
 package com.cinevagroup.musicplay.ui.player.player_0
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.foundation.background
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -78,7 +77,7 @@ internal fun PlayerSheetGlassUnderlay(
 
     val currentProvider by rememberUpdatedState(expansionFractionProvider)
     val isBlurEnabled by remember {
-        derivedStateOf { currentProvider() < 0.99f }
+        derivedStateOf { currentProvider() > 0.01f && currentProvider() < 0.99f }
     }
     if (!isBlurEnabled) return
 
@@ -120,7 +119,7 @@ internal fun Modifier.playerSheetBackdrop(
                     } else {
                         drawRect(brush = backgroundBrush)
                     }
-                } else {
+                } else if (fraction > 0.01f) {
                     val radiusDp = collapsedRadiusDp * (1f - fraction)
                     if (pureBlack) {
                         drawMusicPlayPixelDynamicFill(
@@ -142,28 +141,20 @@ internal fun Modifier.playerSheetBackdrop(
         }
     }
 
-    val (blurNavBarPref) = rememberPreference(BlurNavBarKey, defaultValue = true)
-    val (disableBlur) = rememberPreference(DisableBlurKey, defaultValue = false)
-    val effectiveBlurNavBar = blurNavBar ?: blurNavBarPref
-
-    val baseBackground = if (pureBlack) {
-        Modifier.background(Color.Black)
-    } else {
-        Modifier.background(backgroundBrush)
-    }
-
-    if (glassState != null && effectiveBlurNavBar && !disableBlur) {
-        val currentProvider by rememberUpdatedState(expansionFractionProvider)
-        val isBlurEnabled by remember {
-            derivedStateOf { currentProvider() < 0.99f }
+    val pillContainerColor = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surfaceContainerHigh
+    Modifier.drawWithCache {
+        onDrawBehind {
+            val f = expansionFractionProvider().coerceIn(0f, 1f)
+            if (pureBlack) {
+                drawRect(color = Color.Black)
+            } else {
+                drawRect(color = pillContainerColor)
+                val fullAlpha = ((f - 0.08f) / 0.36f).coerceIn(0f, 1f)
+                if (fullAlpha > 0.001f) {
+                    drawRect(brush = backgroundBrush, alpha = fullAlpha)
+                }
+            }
         }
-        if (isBlurEnabled) {
-            Modifier
-        } else {
-            baseBackground
-        }
-    } else {
-        baseBackground
     }
 }
 
@@ -185,7 +176,7 @@ internal fun Modifier.playerSheetGlassBorder(
             onDrawWithContent {
                 val fraction = expansionFractionProvider().coerceIn(0f, 1f)
                 drawContent()
-                if (fraction < SettingsDimensions.FullyExpandedThreshold) {
+                if (fraction > 0.01f && fraction < SettingsDimensions.FullyExpandedThreshold) {
                     val borderFade = (1f - (fraction / SettingsDimensions.ExpansionThresholdFraction)).coerceIn(0f, 1f)
                     if (borderFade > 0f) {
                         val radiusDp = collapsedRadiusDp * (1f - fraction)
@@ -208,11 +199,11 @@ internal fun Modifier.playerSheetGlassBorder(
             val fraction = expansionFractionProvider()
             drawContent()
 
-            if (fraction < SettingsDimensions.FullyExpandedThreshold) {
+            if (fraction > 0.01f && fraction < SettingsDimensions.FullyExpandedThreshold) {
                 val borderFade = (1f - (fraction / SettingsDimensions.ExpansionThresholdFraction)).coerceIn(0f, 1f)
                 if (borderFade > 0f) {
                     val radiusPx = with(density) {
-                        androidx.compose.ui.unit.lerp(32.dp, 0.dp, fraction.coerceIn(0f, 1f)).toPx()
+                        androidx.compose.ui.unit.lerp(28.dp, 0.dp, fraction.coerceIn(0f, 1f)).toPx()
                     }
                     drawChromeOutline(
                         topLeft = Offset.Zero,
@@ -244,25 +235,20 @@ internal fun rememberPlayerSheetPillShape(
                 if (size.width <= 0f || size.height <= 0f) return Outline.Rectangle(Rect.Zero)
                 val fraction = expansionFraction.value
                 if (fraction >= 0.99f) return Outline.Rectangle(Rect(0f, 0f, size.width, size.height))
-                val topRadiusPx = with(density) {
-                    androidx.compose.ui.unit.lerp(32.dp, 0.dp, fraction.coerceIn(0f, 1f)).toPx()
+                val radiusPx = with(density) {
+                    androidx.compose.ui.unit.lerp(28.dp, 0.dp, fraction.coerceIn(0f, 1f)).toPx()
                 }
-                val bottomCornerDp = if (isDocked) 10.dp else 28.dp
-                val bottomRadiusPx = with(density) {
-                    androidx.compose.ui.unit.lerp(bottomCornerDp, 0.dp, fraction.coerceIn(0f, 1f)).toPx()
-                }
-                val topCorner = CornerRadius(topRadiusPx, topRadiusPx)
-                val bottomCorner = CornerRadius(bottomRadiusPx, bottomRadiusPx)
+                val corner = CornerRadius(radiusPx, radiusPx)
                 return Outline.Rounded(
                     RoundRect(
                         left = 0f,
                         top = 0f,
                         right = size.width,
                         bottom = size.height,
-                        topLeftCornerRadius = topCorner,
-                        topRightCornerRadius = topCorner,
-                        bottomRightCornerRadius = bottomCorner,
-                        bottomLeftCornerRadius = bottomCorner
+                        topLeftCornerRadius = corner,
+                        topRightCornerRadius = corner,
+                        bottomRightCornerRadius = corner,
+                        bottomLeftCornerRadius = corner,
                     )
                 )
             }

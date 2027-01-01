@@ -103,34 +103,7 @@ internal fun UnifiedPlayerSheetLayers(
             )
         }
 
-        val isMiniPlayerVisible by remember {
-            derivedStateOf { expansionFractionProvider() < 0.05f }
-        }
-
-        val showMiniPlayer by remember {
-            derivedStateOf { expansionFractionProvider() < 1f }
-        }
-
-        if (showMiniPlayer) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .graphicsLayer {
-                        val fraction = expansionFractionProvider()
-                        alpha = (1f - (fraction / 0.35f)).coerceIn(0f, 1f)
-                    }
-                    .padding(horizontal = miniHorizontalInset)
-            ) {
-                MiniPlayerContentInternal(
-                    state = state,
-                    expansionFractionProvider = expansionFractionProvider,
-                    playbackProgress = playbackProgress,
-                    onAction = onAction,
-                    onMediaAreaClick = onExpandClick,
-                    isVisible = isMiniPlayerVisible
-                )
-            }
-        }
+        // Miniplayer is rendered in PlayerDockHost side-by-side with Navigation Bar.
 
         val hasTrack by remember(state.title) {
             derivedStateOf { state.title.isNotEmpty() }

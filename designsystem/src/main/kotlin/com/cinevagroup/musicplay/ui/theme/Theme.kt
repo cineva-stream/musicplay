@@ -76,7 +76,6 @@ fun ArchiveTuneTheme(
     disableAnimations: Boolean = false,
     fontPreference: AppFontPreference = AppFontPreference.DEFAULT,
     customFontUri: String = "",
-    dotMatrixAccents: Boolean = false,
     designTokens: MusicPlayDesignTokens = MusicPlayDesignTokens(),
     content: @Composable () -> Unit,
 ) {
@@ -108,30 +107,14 @@ fun ArchiveTuneTheme(
             }
         }
 
-    val accentFontFamily =
-        remember(dotMatrixAccents, resolvedFontFamily) {
-            if (dotMatrixAccents) DotMatrixFontFamily else resolvedFontFamily
-        }
+    val accentFontFamily = resolvedFontFamily
 
-    val baseTypography =
+    val typography =
         remember(resolvedFontFamily) {
             when (resolvedFontFamily) {
                 AppFontFamily -> AppTypography
                 FontFamily.Default -> SystemTypography
                 else -> typographyFor(resolvedFontFamily)
-            }
-        }
-
-    val typography =
-        remember(baseTypography, dotMatrixAccents, accentFontFamily) {
-            if (dotMatrixAccents) {
-                baseTypography.copy(
-                    headlineMedium = baseTypography.headlineMedium.copy(fontFamily = accentFontFamily),
-                    titleLarge = baseTypography.titleLarge.copy(fontFamily = accentFontFamily),
-                    titleSmall = baseTypography.titleSmall.copy(fontFamily = accentFontFamily),
-                )
-            } else {
-                baseTypography
             }
         }
 

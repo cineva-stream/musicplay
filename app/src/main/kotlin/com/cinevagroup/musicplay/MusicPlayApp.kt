@@ -39,7 +39,6 @@ import com.cinevagroup.musicplay.constants.CustomThemeColorKey
 import com.cinevagroup.musicplay.constants.DarkModeKey
 import com.cinevagroup.musicplay.constants.DisableAnimationsKey
 import com.cinevagroup.musicplay.constants.DotGridWaveKey
-import com.cinevagroup.musicplay.constants.DotMatrixAccentsKey
 import com.cinevagroup.musicplay.constants.DynamicThemeKey
 import com.cinevagroup.musicplay.constants.FontPreferenceKey
 import com.cinevagroup.musicplay.constants.HomeBackgroundBrightnessKey
@@ -181,7 +180,6 @@ fun MusicPlayApp(
     val homeBackgroundDotGridWave by rememberPreference(DotGridWaveKey, defaultValue = false)
     val fontPreference by rememberEnumPreference(FontPreferenceKey, defaultValue = AppFontPreference.DEFAULT)
     val customFontUri by rememberPreference(CustomFontUriKey, defaultValue = "")
-    val dotMatrixAccents by rememberPreference(DotMatrixAccentsKey, defaultValue = true)
     val rawDesignTokens by rememberPreference(UiDesignTokensKey, defaultValue = "")
     val designTokens = remember(rawDesignTokens) { MusicPlayDesignTokensCodec.decodeOrDefault(rawDesignTokens) }
     val legacyUseSystemFont by rememberPreference(UseSystemFontKey, defaultValue = false)
@@ -240,7 +238,6 @@ fun MusicPlayApp(
         disableAnimations = disableAnimations,
         fontPreference = fontPreference,
         customFontUri = customFontUri,
-        dotMatrixAccents = dotMatrixAccents,
         designTokens = designTokens,
     ) {
         LaunchedEffect(useDarkTheme) {

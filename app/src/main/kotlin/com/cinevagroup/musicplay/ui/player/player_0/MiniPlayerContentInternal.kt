@@ -5,13 +5,11 @@
 package com.cinevagroup.musicplay.ui.player.player_0
 
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -35,6 +33,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.flow.StateFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -69,7 +69,6 @@ import com.cinevagroup.musicplay.ui.theme.SoftTextShadow
 import com.cinevagroup.musicplay.ui.theme.rememberMusicPlayCardShape
 import com.cinevagroup.musicplay.ui.theme.musicPlayCoverBorder
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun MiniPlayerContentInternal(
     state: PlayerUiState,
@@ -78,7 +77,8 @@ internal fun MiniPlayerContentInternal(
     onAction: (PlayerAction) -> Unit,
     modifier: Modifier = Modifier,
     onMediaAreaClick: () -> Unit,
-    isVisible: Boolean = true
+    backgroundColor: Color = Color.Unspecified,
+    isVisible: Boolean = true,
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -96,8 +96,64 @@ internal fun MiniPlayerContentInternal(
     val coverMorphState = LocalCoverMorphState.current
     val isAudible = state.isPlaying && state.isReady
     val tokens = LocalMusicPlayDesignTokens.current
+    val colorScheme = MaterialTheme.colorScheme
     val miniCoverRadiusDp = (tokens.cornerRadiusDp * 0.7f).coerceAtMost(10f)
     val miniCoverShape = rememberMusicPlayCardShape(tokens = tokens, radiusOverrideDp = miniCoverRadiusDp)
+
+    val effectiveBgColor = remember(backgroundColor, tokens.pixelCornersEnabled, state.gradientColor, colorScheme.surfaceContainer, colorScheme.surfaceContainerHigh) {
+        when {
+            backgroundColor != Color.Unspecified && backgroundColor != Color.Transparent -> {
+                if (backgroundColor.alpha < 1f) backgroundColor.compositeOver(colorScheme.surfaceContainerHigh) else backgroundColor
+            }
+            tokens.pixelCornersEnabled && state.gradientColor != 0 -> {
+                val raw = Color(state.gradientColor)
+                if (raw.alpha < 1f) raw.compositeOver(colorScheme.surfaceContainer) else raw
+            }
+            else -> colorScheme.surfaceContainerHigh
+        }
+    }
+    val isLightBg = effectiveBgColor.luminance() > 0.45f
+    val targetTitleColor = if (isLightBg) {
+        if (colorScheme.onSurface.luminance() < 0.45f) colorScheme.onSurface else Color(0xFF141414)
+    } else {
+        Color.White
+    }
+    val targetArtistColor = if (isLightBg) {
+        if (colorScheme.onSurfaceVariant.luminance() < 0.50f) colorScheme.onSurfaceVariant else Color(0xCC141414)
+    } else {
+        Color(0xE6FFFFFF)
+    }
+    val targetIconColor = if (isLightBg) {
+        if (colorScheme.onSurface.luminance() < 0.45f) colorScheme.onSurface else Color(0xFF141414)
+    } else {
+        Color.White
+    }
+    val titleColor by animateColorAsState(
+        targetValue = targetTitleColor,
+        animationSpec = tween(durationMillis = 260),
+        label = "MiniPlayerTitleColor",
+    )
+    val artistColor by animateColorAsState(
+        targetValue = targetArtistColor,
+        animationSpec = tween(durationMillis = 260),
+        label = "MiniPlayerArtistColor",
+    )
+    val iconColor by animateColorAsState(
+        targetValue = targetIconColor,
+        animationSpec = tween(durationMillis = 260),
+        label = "MiniPlayerIconColor",
+    )
+    val targetProgressColor = if (isLightBg && colorScheme.primary.luminance() > 0.45f) {
+        targetIconColor
+    } else {
+        colorScheme.primary
+    }
+    val progressColor by animateColorAsState(
+        targetValue = targetProgressColor,
+        animationSpec = tween(durationMillis = 260),
+        label = "MiniPlayerProgressColor",
+    )
+    val textShadow = if (isLightBg) null else SoftTextShadow
 
     Row(
         modifier = modifier
@@ -148,7 +204,8 @@ internal fun MiniPlayerContentInternal(
                         }
                     },
                     modifier = Modifier.fillMaxSize(),
-                    trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
+                    color = progressColor,
+                    trackColor = iconColor.copy(alpha = 0.14f),
                     waveSpeed = if (isAudible && isVisible) WavyProgressIndicatorDefaults.CircularWavelength else 0.dp,
                 )
             }
@@ -219,35 +276,6 @@ internal fun MiniPlayerContentInternal(
                 .padding(start = 16.dp, end = 12.dp),
             verticalArrangement = Arrangement.Center
         ) {
-            val colorScheme = MaterialTheme.colorScheme
-            val pixelRealBg = if (tokens.pixelCornersEnabled) {
-                val baseContainer = colorScheme.surfaceContainer
-                val raw = if (state.gradientColor != 0) Color(state.gradientColor) else baseContainer
-                if (raw.alpha < 1f) raw.compositeOver(baseContainer) else raw
-            } else {
-                Color.Unspecified
-            }
-            val isPixelLightBg = tokens.pixelCornersEnabled && pixelRealBg.luminance() > 0.45f
-            val titleColor = if (tokens.pixelCornersEnabled) {
-                if (isPixelLightBg) {
-                    if (colorScheme.onSurface.luminance() < 0.45f) colorScheme.onSurface else colorScheme.scrim
-                } else {
-                    Color.White
-                }
-            } else {
-                Color.White
-            }
-            val artistColor = if (tokens.pixelCornersEnabled) {
-                if (isPixelLightBg) {
-                    if (colorScheme.onSurfaceVariant.luminance() < 0.45f) colorScheme.onSurfaceVariant else colorScheme.scrim.copy(alpha = 0.72f)
-                } else {
-                    Color.White.copy(alpha = 0.9f)
-                }
-            } else {
-                Color(0xE6FFFFFF)
-            }
-            val textShadow = if (isPixelLightBg) null else SoftTextShadow
-
             MarqueeText(
                 text = state.title,
                 style = TextStyle(
@@ -275,6 +303,7 @@ internal fun MiniPlayerContentInternal(
         MiniPlayerButtons(
             state = state,
             onAction = onAction,
+            contentColor = targetIconColor,
             modifier = Modifier.graphicsLayer {
                 val t = (expansionFractionProvider() / 0.35f).coerceIn(0f, 1f)
                 translationX = 24.dp.toPx() * t
@@ -290,6 +319,10 @@ internal fun CircleMiniPlayer(
     playbackProgress: StateFlow<Long>,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    pureBlack: Boolean = false,
+    containerColor: Color = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surfaceContainerHigh,
+    effectiveBackgroundColor: Color = containerColor,
+    enabled: Boolean = true,
     isVisible: Boolean = true,
 ) {
     val context = LocalContext.current
@@ -304,28 +337,64 @@ internal fun CircleMiniPlayer(
         }
     }
 
-    val infiniteTransition = rememberInfiniteTransition(label = "CircleMiniPlayerSpin")
-    val rotationAngle by infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 8000, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart,
-        ),
-        label = "SpinAngle",
-    )
-    val effectiveRotation = if (state.isPlaying && isVisible) rotationAngle else 0f
+    val rotationAnim = remember { Animatable(0f) }
+    LaunchedEffect(state.isPlaying, isVisible) {
+        if (state.isPlaying && isVisible) {
+            var lastTimeNanos = System.nanoTime()
+            while (isActive) {
+                withFrameNanos { currentNanos ->
+                    val dtSec = (currentNanos - lastTimeNanos) / 1_000_000_000f
+                    lastTimeNanos = currentNanos
+                    val degreesPerSec = 45f
+                    (rotationAnim.value + dtSec * degreesPerSec) % 360f
+                }.also { newAngle ->
+                    rotationAnim.snapTo(newAngle)
+                }
+            }
+        }
+    }
 
     Box(
         modifier = modifier
-            .size(54.dp)
+            .size(56.dp)
             .clip(CircleShape)
-            .clickable(onClick = {
-                haptics.click()
-                onClick()
-            }),
+            .then(
+                if (containerColor != Color.Transparent) {
+                    Modifier.background(containerColor)
+                } else {
+                    Modifier
+                },
+            )
+            .then(
+                if (enabled) {
+                    Modifier.clickable(onClick = {
+                        haptics.click()
+                        onClick()
+                    })
+                } else {
+                    Modifier
+                },
+            ),
         contentAlignment = Alignment.Center,
     ) {
+        val colorScheme = MaterialTheme.colorScheme
+        val resolvedBg = if (effectiveBackgroundColor != Color.Unspecified && effectiveBackgroundColor != Color.Transparent) {
+            effectiveBackgroundColor
+        } else {
+            colorScheme.surfaceContainerHigh
+        }
+        val isLightBg = resolvedBg.luminance() > 0.45f
+        val circleTrackBase = if (isLightBg) {
+            if (colorScheme.onSurface.luminance() < 0.45f) colorScheme.onSurface else Color(0xFF141414)
+        } else {
+            Color.White
+        }
+        val circleProgressColor = if (isLightBg && colorScheme.primary.luminance() > 0.45f) {
+            circleTrackBase
+        } else {
+            colorScheme.primary
+        }
+
         CircularWavyProgressIndicator(
             progress = {
                 val duration = state.durationMs
@@ -336,7 +405,8 @@ internal fun CircleMiniPlayer(
                 }
             },
             modifier = Modifier.fillMaxSize(),
-            trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
+            color = circleProgressColor,
+            trackColor = circleTrackBase.copy(alpha = 0.14f),
             waveSpeed = if (state.isPlaying && isVisible) WavyProgressIndicatorDefaults.CircularWavelength else 0.dp,
         )
 
@@ -344,33 +414,48 @@ internal fun CircleMiniPlayer(
             modifier = Modifier
                 .size(44.dp)
                 .clip(CircleShape)
-                .graphicsLayer { rotationZ = effectiveRotation },
+                .graphicsLayer { rotationZ = rotationAnim.value },
         ) {
-            val targetUrl = state.coverUrl.takeIf { it.isNotBlank() }
-            if (targetUrl == null) {
-                Image(
-                    painter = painterResource(id = state.placeholderResId),
-                    contentDescription = stringResource(R.string.mini_album_art),
+            if (state.isLoading) {
+                val composition by com.airbnb.lottie.compose.rememberLottieComposition(
+                    com.airbnb.lottie.compose.LottieCompositionSpec.RawRes(R.raw.lottie_player_loading)
+                )
+                val progress by com.airbnb.lottie.compose.animateLottieCompositionAsState(
+                    composition = composition,
+                    iterations = com.airbnb.lottie.compose.LottieConstants.IterateForever,
+                )
+                com.airbnb.lottie.compose.LottieAnimation(
+                    composition = composition,
+                    progress = { progress },
                     modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Crop,
                 )
             } else {
-                val request = remember(targetUrl) {
-                    ImageRequest.Builder(context)
-                        .data(targetUrl)
-                        .size(96)
-                        .allowHardware(true)
-                        .memoryCacheKey("mini:$targetUrl")
-                        .diskCacheKey("mini:$targetUrl")
-                        .build()
+                val targetUrl = state.coverUrl.takeIf { it.isNotBlank() }
+                if (targetUrl == null) {
+                    Image(
+                        painter = painterResource(id = state.placeholderResId),
+                        contentDescription = stringResource(R.string.mini_album_art),
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Crop,
+                    )
+                } else {
+                    val request = remember(targetUrl) {
+                        ImageRequest.Builder(context)
+                            .data(targetUrl)
+                            .size(96)
+                            .allowHardware(true)
+                            .memoryCacheKey("mini:$targetUrl")
+                            .diskCacheKey("mini:$targetUrl")
+                            .build()
+                    }
+                    AsyncImage(
+                        model = request,
+                        contentDescription = stringResource(R.string.mini_album_art),
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Crop,
+                        error = painterResource(id = state.placeholderResId),
+                    )
                 }
-                AsyncImage(
-                    model = request,
-                    contentDescription = stringResource(R.string.mini_album_art),
-                    modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Crop,
-                    error = painterResource(id = state.placeholderResId),
-                )
             }
         }
     }

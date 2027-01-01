@@ -862,7 +862,6 @@
     <string name="font_preference_custom">Kustom</string>
     <string name="custom_font_desc">Pilih font .ttf</string>
     <string name="custom_font_invalid">Pilih file font .ttf</string>
-    <string name="splash_overlay_enabled">Animasi layar pembuka</string>
     <string name="automix_ready">Siap</string>
     <string name="action_cancel">BATAL</string>
     <string name="action_save">SIMPAN</string>
@@ -881,7 +880,6 @@
     <plurals name="app_icon_count">
         <item quantity="other">%d ikon</item>
     </plurals>
-    <string name="splash_overlay_enabled_desc">Tampilkan animasi layar pembuka saat aplikasi dibuka</string>
     <string name="home_background_circles">Lingkaran</string>
     <string name="home_background_rings">Cincin</string>
     <string name="home_background_mesh">Jaring</string>
@@ -967,11 +965,6 @@
     <string name="translate_lyrics_desc">Terjemahkan lirik yang tersimpan menggunakan AI atau penerjemah</string>
     <string name="home_background_parallax">Paralaks</string>
     <string name="home_background_parallax_strength">Kekuatan paralaks</string>
-    <string name="splash_shape_preference">Bentuk rasi bintang layar pembuka</string>
-    <string name="splash_shape_preference_desc">Pilih bentuk rasi bintang yang ditampilkan saat aplikasi dibuka</string>
-    <string name="splash_shape_logo">Logo</string>
-    <string name="splash_shape_bolt">Petir</string>
-    <string name="splash_shape_random">Bergantian</string>
     <string name="ai_content_filter_hide_summary">Filter lagu, video, album, artis, dan playlist dari channel AI dengan tingkat keyakinan tinggi di Beranda dan Penelusuran</string>
     <string name="ai_content_filter_moderate">Sertakan channel dengan tingkat keyakinan sedang</string>
     <string name="ai_content_filter_moderate_summary">Sembunyikan juga channel yang kemungkinan besar menggunakan konten buatan AI, tetapi belum dikonfirmasi</string>
@@ -2398,8 +2391,6 @@
     <string name="copy_new_spotify">Playlist Spotify baru</string>
     <string name="rename_playlist">Ganti nama playlist</string>
     <string name="not_logged_in_sign_in_settings">Belum login — login melalui Setelan</string>
-    <string name="dot_matrix_accents">Aksen dot-matrix</string>
-    <string name="dot_matrix_accents_desc">Gunakan tipografi aksen monospace untuk tajuk dan penghitung</string>
     <string name="slider_style_stardust">Stardust</string>
     <string name="spotify_login_subtitle">Login langsung dengan akun Spotify Anda.</string>
     <string name="spotify_login_email_label">Email</string>
@@ -2566,7 +2557,6 @@
     <string name="playing_next_format">Diputar berikutnya: %1$s</string>
     <string name="added_to_queue">Ditambahkan ke antrean</string>
     <string name="added_to_queue_format">Ditambahkan ke antrean: %1$s</string>
-    <string name="splash_shape_ring">Lingkaran</string>
     <string name="type_album">Album</string>
     <string name="type_artist">Artis</string>
     <string name="type_playlist">Playlist</string>

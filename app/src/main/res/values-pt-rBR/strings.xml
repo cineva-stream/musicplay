@@ -1046,8 +1046,6 @@
     <string name="app_icon_empty">Sem ícones do aplicativo disponíveis</string>
     <string name="app_icon_load_failed">Não pode carregar ícones de apps</string>
     <string name="app_icon_change_failed">Não foi possível alterar o ícone do app</string>
-    <string name="splash_overlay_enabled">Animação de entrada</string>
-    <string name="splash_overlay_enabled_desc">Mostrar animação ao entrar</string>
     <string name="home_background">Fundo da tela inicial</string>
     <string name="home_background_circles">Círculos</string>
     <string name="home_background_rings">Anéis</string>

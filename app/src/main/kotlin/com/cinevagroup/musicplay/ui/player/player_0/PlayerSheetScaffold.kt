@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -72,13 +73,19 @@ internal fun PlayerSheetScaffold(
         ),
         label = "PlayerSheetPillPress",
     )
+    val isCollapsedHidden by remember(currentSheetState, isSheetSettling, expansionFraction) {
+        derivedStateOf {
+            currentSheetState == PlayerSheetState.COLLAPSED &&
+                !isSheetSettling &&
+                expansionFraction.value <= 0.005f
+        }
+    }
 
     Box(
         modifier = modifier
             .fillMaxSize()
             .offset {
-                val dropOffsetPx = (dropState.slideOffset.toPx() * (1f - expansionFraction.value)).roundToInt()
-                IntOffset(0, sheetVisualState.visualSheetTranslationYProvider().roundToInt() + dropOffsetPx)
+                IntOffset(0, sheetVisualState.visualSheetTranslationYProvider().roundToInt())
             }
             .graphicsLayer {
                 translationX = if ((currentSheetState == PlayerSheetState.COLLAPSED && !isSheetSettling) || expansionFraction.value < 0.01f) offsetAnimatable.value else 0f
@@ -88,6 +95,9 @@ internal fun PlayerSheetScaffold(
         Box(
             modifier = Modifier
                 .layout { measurable, constraints ->
+                    if (isCollapsedHidden) {
+                        return@layout layout(0, 0) {}
+                    }
                     val targetHeightPx = sheetVisualState.playerContentAreaHeightPxProvider().toInt().coerceAtLeast(0)
                     val startPaddingPx = sheetVisualState.currentHorizontalPaddingStartPxProvider().toInt().coerceAtLeast(0)
                     val endPaddingPx = sheetVisualState.currentHorizontalPaddingEndPxProvider().toInt().coerceAtLeast(0)
@@ -102,7 +112,13 @@ internal fun PlayerSheetScaffold(
                     layout(constraints.maxWidth, targetHeightPx) { placeable.placeRelative(startPaddingPx, 0) }
                 }
                 .graphicsLayer {
+                    if (isCollapsedHidden) {
+                        alpha = 0f
+                        return@graphicsLayer
+                    }
                     val f = expansionFraction.value
+                    val shellFade = (f / 0.22f).coerceIn(0f, 1f)
+                    alpha = shellFade
                     val t = if (animationsDisabled || f >= 0.02f) 0f else pressProgress
                     if (t > 0.0001f) {
                         val s = 1f - (1f - PillPressedScale) * t
@@ -131,7 +147,7 @@ internal fun PlayerSheetScaffold(
                                     requireUnconsumed = false,
                                     pass = PointerEventPass.Initial,
                                 )
-                                if (expansionFraction.value >= 0.02f) return@awaitEachGesture
+                                if (isCollapsedHidden || expansionFraction.value >= 0.02f) return@awaitEachGesture
                                 val w = size.width.toFloat().coerceAtLeast(1f)
                                 val h = size.height.toFloat().coerceAtLeast(1f)
                                 normX = ((down.position.x / w) * 2f - 1f).coerceIn(-1f, 1f)
@@ -161,11 +177,11 @@ internal fun PlayerSheetScaffold(
                     }
                 )
                 .miniPlayerDismissHorizontalGesture(
-                    enabled = currentSheetState == PlayerSheetState.COLLAPSED && !isSheetSettling,
+                    enabled = !isCollapsedHidden && currentSheetState == PlayerSheetState.COLLAPSED && !isSheetSettling,
                     handler = miniDismissGestureHandler
                 )
                 .playerSheetVerticalDragGesture(
-                    enabled = true,
+                    enabled = !isCollapsedHidden,
                     handler = dragHandler
                 )
         ) {

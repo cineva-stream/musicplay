@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -87,6 +88,9 @@ fun PlayerOverlayHost(
     val expansionFraction: () -> Float = remember { { playerExpansionAnimatable.value } }
     val isPlayerExpandedForZIndex by remember { derivedStateOf { playerExpansionAnimatable.value > 0.001f } }
     var isSheetExpanded by remember { mutableStateOf(false) }
+    var isNavExpanded by remember { mutableStateOf(true) }
+    var expandRequestCount by remember { mutableIntStateOf(0) }
+    val isBarVisibleTarget = shouldShowNav && !useRail
 
     SideEffect {
         onExpansionFraction(expansionFraction)
@@ -151,10 +155,14 @@ fun PlayerOverlayHost(
                 navController = navController,
                 bottomNavigationBarHeight = bottomNavigationBarHeight,
                 dropState = dropState,
+                isBarVisible = isBarVisibleTarget,
+                isNavExpanded = isNavExpanded,
+                dockPillHeight = navVisibleHeight,
                 glassState = glassState,
                 pureBlack = pureBlack,
                 blurRadius = blurRadius,
                 useRail = useRail,
+                expandRequestCount = expandRequestCount,
                 onExpansionFractionChanged = { fraction ->
                     coroutineScope.launch {
                         playerExpansionAnimatable.snapTo(fraction)
@@ -169,6 +177,9 @@ fun PlayerOverlayHost(
             playerExpansionAnimatable = playerExpansionAnimatable,
             isPlayerExpandedForZIndex = isPlayerExpandedForZIndex,
             bottomNavigationBarHeight = bottomNavigationBarHeight,
+            isBarVisibleTarget = isBarVisibleTarget,
+            isNavExpanded = isNavExpanded,
+            onNavExpandedChange = { isNavExpanded = it },
             useRail = useRail,
             pureBlack = pureBlack,
             glassState = glassState,
@@ -185,6 +196,7 @@ fun PlayerOverlayHost(
             navBackStackEntry = navBackStackEntry,
             handlePrimaryNavigationClick = handlePrimaryNavigationClick,
             onSearchItemDoubleClick = onSearchItemDoubleClick,
+            onExpandPlayerSheet = { expandRequestCount++ },
         )
     }
 }

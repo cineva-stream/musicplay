@@ -38,6 +38,7 @@ fun LibraryEmptyState(
     @StringRes subtitleRes: Int? = null,
     modifier: Modifier = Modifier,
     mood: MusicPlayMood? = MusicPlayMood.NoMusic,
+    @androidx.annotation.RawRes lottieRawRes: Int? = null,
 ) {
     LibraryEmptyState(
         iconRes = iconRes,
@@ -45,6 +46,7 @@ fun LibraryEmptyState(
         subtitle = subtitleRes?.let { stringResource(it) },
         modifier = modifier,
         mood = mood,
+        lottieRawRes = lottieRawRes,
     )
 }
 
@@ -55,6 +57,7 @@ fun LibraryEmptyState(
     subtitle: String? = null,
     modifier: Modifier = Modifier,
     mood: MusicPlayMood? = MusicPlayMood.NoMusic,
+    @androidx.annotation.RawRes lottieRawRes: Int? = null,
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -67,7 +70,12 @@ fun LibraryEmptyState(
             .clip(RoundedCornerShape(SettingsDimensions.LibrarySheetRadius))
             .padding(horizontal = 20.dp, vertical = 32.dp),
     ) {
-        if (mood != null) {
+        if (lottieRawRes != null) {
+            LottieView(
+                rawRes = lottieRawRes,
+                modifier = Modifier.size(160.dp),
+            )
+        } else if (mood != null) {
             MusicPlayMascot(
                 mood = mood,
                 modifier = Modifier.size(132.dp),

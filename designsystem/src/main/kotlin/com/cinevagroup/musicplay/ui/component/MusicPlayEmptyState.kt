@@ -6,6 +6,7 @@
 
 package com.cinevagroup.musicplay.ui.component
 
+import androidx.annotation.RawRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,19 +15,44 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.airbnb.lottie.compose.LottieAnimation
+import com.airbnb.lottie.compose.LottieCompositionSpec
+import com.airbnb.lottie.compose.LottieConstants
+import com.airbnb.lottie.compose.animateLottieCompositionAsState
+import com.airbnb.lottie.compose.rememberLottieComposition
 import com.cinevagroup.musicplay.ui.theme.LocalMusicPlayDesignTokens
 import com.cinevagroup.musicplay.ui.theme.rememberMusicPlayCardShape
 import com.cinevagroup.musicplay.ui.theme.musicPlayHardShadow
 import com.cinevagroup.musicplay.ui.theme.musicPlayPixelSurface
+
+@Composable
+fun LottieView(
+    @RawRes rawRes: Int,
+    modifier: Modifier = Modifier,
+    iterations: Int = LottieConstants.IterateForever,
+) {
+    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(rawRes))
+    val progress by animateLottieCompositionAsState(
+        composition = composition,
+        iterations = iterations,
+    )
+    LottieAnimation(
+        composition = composition,
+        progress = { progress },
+        modifier = modifier,
+    )
+}
 
 @Composable
 fun MusicPlayEmptyState(
@@ -34,6 +60,7 @@ fun MusicPlayEmptyState(
     modifier: Modifier = Modifier,
     mood: MusicPlayMood = MusicPlayMood.Oops,
     subtitle: String? = null,
+    @RawRes lottieRawRes: Int? = null,
     action: (@Composable () -> Unit)? = null,
 ) {
     val tokens = LocalMusicPlayDesignTokens.current
@@ -51,7 +78,12 @@ fun MusicPlayEmptyState(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            if (pixelCorners) {
+            if (lottieRawRes != null) {
+                LottieView(
+                    rawRes = lottieRawRes,
+                    modifier = Modifier.size(180.dp),
+                )
+            } else if (pixelCorners) {
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier

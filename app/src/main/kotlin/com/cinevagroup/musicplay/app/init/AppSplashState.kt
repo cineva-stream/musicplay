@@ -17,10 +17,8 @@ import androidx.compose.runtime.setValue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
-import com.cinevagroup.musicplay.constants.SplashOverlayEnabledKey
 import com.cinevagroup.musicplay.ui.component.splash.SplashRevealDurationMs
 import com.cinevagroup.musicplay.utils.dataStore
-import com.cinevagroup.musicplay.utils.rememberPreference
 
 data class AppSplashState(
     val splashEnabled: Boolean,
@@ -34,6 +32,7 @@ data class AppSplashState(
     val onSplashDismiss: () -> Unit,
     val isReady: Boolean = true,
 )
+
 @Composable
 fun rememberAppSplashState(
     activity: ComponentActivity,
@@ -41,7 +40,7 @@ fun rememberAppSplashState(
     disableAnimations: Boolean,
     onReadyChange: (Boolean) -> Unit,
 ): AppSplashState {
-    val splashEnabled by rememberPreference(SplashOverlayEnabledKey, defaultValue = true)
+    val splashEnabled = !disableAnimations
     LaunchedEffect(Unit) {
         withContext(Dispatchers.IO) {
             activity.dataStore.data.first()
@@ -49,11 +48,11 @@ fun rememberAppSplashState(
         onReadyChange(true)
     }
     var coldSplash by remember(isReady) { mutableStateOf(splashEnabled) }
-    var contentMounted by remember(isReady) { mutableStateOf(!splashEnabled || disableAnimations) }
-    var contentVisible by remember(isReady) { mutableStateOf(!coldSplash || disableAnimations) }
-    var splashDone by remember(isReady) { mutableStateOf(!splashEnabled || disableAnimations) }
-    LaunchedEffect(contentVisible) {
-        if (contentVisible && (!splashEnabled || disableAnimations)) {
+    var contentMounted by remember(isReady) { mutableStateOf(!splashEnabled) }
+    var contentVisible by remember(isReady) { mutableStateOf(!coldSplash) }
+    var splashDone by remember(isReady) { mutableStateOf(!splashEnabled) }
+    LaunchedEffect(contentVisible, splashEnabled) {
+        if (contentVisible && !splashEnabled) {
             splashDone = true
             SplashGate.onSplashDone()
         }

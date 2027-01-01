@@ -374,6 +374,7 @@ fun LocalSongScreen(
                         iconRes = if (query.isBlank()) R.drawable.music_note else R.drawable.ic_search,
                         titleRes = if (query.isBlank()) R.string.local_songs_empty_title else R.string.local_songs_no_matches_title,
                         subtitleRes = if (query.isBlank()) R.string.local_songs_empty_desc else R.string.local_songs_no_matches_desc,
+                        lottieRawRes = if (query.isBlank()) R.raw.lottie_library_empty else R.raw.lottie_search_empty,
                         modifier = Modifier.padding(horizontal = SettingsDimensions.ScreenHorizontalPadding, vertical = 24.dp),
                     )
                 }

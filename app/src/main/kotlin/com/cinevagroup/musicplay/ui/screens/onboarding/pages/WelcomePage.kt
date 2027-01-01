@@ -126,34 +126,17 @@ internal fun WelcomePage(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier.size(260.dp),
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(240.dp)
-                            .graphicsLayer { rotationZ = rotationAngle },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .background(
-                                    brush = glowBrush,
-                                    shape = avatarShape,
-                                )
-                        )
-
-                        Surface(
-                            modifier = Modifier.size(210.dp),
-                            shape = avatarShape,
-                            color = glassBg,
-                            border = borderStroke,
-                        ) {}
-                    }
-
-                    Icon(
-                        painter = painterResource(id = R.drawable.about_splash),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(150.dp),
+                    val composition by com.airbnb.lottie.compose.rememberLottieComposition(
+                        com.airbnb.lottie.compose.LottieCompositionSpec.RawRes(R.raw.lottie_welcome)
+                    )
+                    val progress by com.airbnb.lottie.compose.animateLottieCompositionAsState(
+                        composition = composition,
+                        iterations = com.airbnb.lottie.compose.LottieConstants.IterateForever,
+                    )
+                    com.airbnb.lottie.compose.LottieAnimation(
+                        composition = composition,
+                        progress = { progress },
+                        modifier = Modifier.size(240.dp),
                     )
                 }
 

@@ -435,8 +435,6 @@
     <string name="custom_font">कस्टम फ़ॉन्ट</string>
     <string name="custom_font_desc">.ttf फ़ॉन्ट चुनें</string>
     <string name="custom_font_invalid">कृपया एक .ttf फ़ॉन्ट फ़ाइल चुनें</string>
-    <string name="dot_matrix_accents">डॉट-मैट्रिक्स एक्सेंट</string>
-    <string name="dot_matrix_accents_desc">हेडर और काउंटर के लिए मोनोस्पेस एक्सेंट टाइपोग्राफी का उपयोग करें</string>
     <string name="color_palette">कलर पैलेट</string>
     <string name="customize_theme_colors">अपनी ऐप थीम के रंग चुनें</string>
     <string name="palette_default">डिफ़ॉल्ट</string>
@@ -544,13 +542,6 @@
     <string name="animation_level_full">पूर्ण</string>
     <string name="animation_level_reduced">कम</string>
     <string name="animation_level_off">बंद</string>
-    <string name="splash_overlay_enabled">स्प्लैश स्क्रीन एनिमेशन</string>
-    <string name="splash_overlay_enabled_desc">ऐप लॉन्च होने पर एनिमेटेड स्प्लैश स्क्रीन दिखाएं</string>
-    <string name="splash_shape_preference">स्प्लैश तारामंडल आकार</string>
-    <string name="splash_shape_preference_desc">लॉन्च पर दिखने वाला तारामंडल आकार चुनें</string>
-    <string name="splash_shape_logo">लोगो</string>
-    <string name="splash_shape_bolt">बिजली का चिह्न</string>
-    <string name="splash_shape_random">बारी-बारी से</string>
     <string name="home_background">होम बैकग्राउंड</string>
     <string name="random_home_background_on_startup">स्टार्टअप पर रैंडम बैकग्राउंड</string>
     <string name="random_home_background_on_startup_desc">ऐप शुरू होने पर हर बार एक अलग होम बैकग्राउंड चुनें</string>
